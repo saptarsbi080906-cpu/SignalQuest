@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player progress profile stored under users/{uid}.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "maxLength": 64 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "xp": { "type": "number" },
+        "streak": { "type": "number" },
+        "lastPlayedDate": { "type": "string", "maxLength": 32 },
+        "hearts": { "type": "number" },
+        "badges": { "type": "array" },
+        "showOnLeaderboard": { "type": "boolean" }
+      },
+      "required": ["displayName", "xp", "streak", "hearts", "badges"]
+    },
+    "LevelProgress": {
+      "title": "LevelProgress",
+      "description": "Per-level completion record under users/{uid}/levels/{levelId}.",
+      "type": "object",
+      "properties": {
+        "stars": { "type": "number" },
+        "bestScore": { "type": "number" },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "hintsUsed": { "type": "number" }
+      },
+      "required": ["stars", "bestScore", "completedAt", "hintsUsed"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly visible ranking entry for signed-in players.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "maxLength": 64 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "xp": { "type": "number" }
+      },
+      "required": ["displayName", "xp"]
+    },
+    "AiUsage": {
+      "title": "AiUsage",
+      "description": "Daily AI Tutor message count under users/{uid}/aiUsage/{dateKey}.",
+      "type": "object",
+      "properties": {
+        "count": { "type": "number" },
+        "dateKey": { "type": "string", "maxLength": 16 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["count", "dateKey", "updatedAt"]
+    },
+    "AiFeedback": {
+      "title": "AiFeedback",
+      "description": "Thumbs up/down feedback on an AI Tutor answer under users/{uid}/aiFeedback/{feedbackId}.",
+      "type": "object",
+      "properties": {
+        "rating": { "type": "string", "maxLength": 8 },
+        "mode": { "type": "string", "maxLength": 16 },
+        "question": { "type": "string", "maxLength": 1000 },
+        "answerPreview": { "type": "string", "maxLength": 500 },
+        "levelTitle": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["rating", "mode", "question", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Signed-in player progress profile."
+    },
+    "/users/{uid}/levels/{levelId}": {
+      "schema": { "$ref": "#/entities/LevelProgress" },
+      "description": "Signed-in player per-level star and score progress."
+    },
+    "/users/{uid}/aiUsage/{dateKey}": {
+      "schema": { "$ref": "#/entities/AiUsage" },
+      "description": "Signed-in player daily AI Tutor usage counter (max 30/day)."
+    },
+    "/users/{uid}/aiFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/AiFeedback" },
+      "description": "Signed-in player thumbs up/down feedback on AI Tutor answers."
+    },
+    "/leaderboard/{uid}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Top XP leaderboard entries (signed-in users read, owner writes)."
+    }
+  }
+}

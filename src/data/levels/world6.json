@@ -1,0 +1,589 @@
+[
+  {
+    "id": "w6-e1",
+    "worldId": "world-6",
+    "order": 1,
+    "title": "Evolution of Transforms",
+    "subtitle": "Fourier (σ=0) → Laplace (σ+jω) → Z-transform (z=e^{sT})",
+    "puzzleType": "transform_evolution",
+    "isBoss": false,
+    "xpReward": 250,
+    "syllabus": {
+      "module": "IV",
+      "topic": "Evolution of transforms"
+    },
+    "miniLesson": {
+      "summary": "Fourier is simply the slice σ = 0 of the Laplace transform. Multiplying by e^{−σt} tames growing signals, while z = e^{sT} maps continuous s-plane poles onto discrete z-plane circles.",
+      "formula": "X(\\sigma+j\\omega) = \\mathcal{F}\\{x(t)e^{-\\sigma t}\\}, \\quad z = e^{sT}",
+      "formulaNote": "Slide σ upward until the growing wave settles down."
+    },
+    "hints": [
+      "Set σ = 0 to view Fourier.",
+      "Raise σ above 0.35 to force convergence.",
+      "Notice Z replaces s via z = e^{sT}."
+    ],
+    "whyItWorks": {
+      "explanation": "The damping envelope e^{−σt} extends Fourier analysis to unstable and causal transient signals alike.",
+      "formula": "\\sigma > \\sigma_0 \\implies \\text{converges}"
+    },
+    "puzzle": {
+      "transformEvolution": {
+        "prompt": "Step through Fourier → Laplace → Z-transform and slide σ until x(t)e^{−σt} converges."
+      }
+    }
+  },
+  {
+    "id": "w6-e2",
+    "worldId": "world-6",
+    "order": 2,
+    "title": "Eigenfunctions of LSI",
+    "subtitle": "Why e^{st} and zⁿ pass straight through scaled by H(s)/H(z)",
+    "puzzleType": "eigenfunction_lab",
+    "isBoss": false,
+    "xpReward": 255,
+    "syllabus": {
+      "module": "IV",
+      "topic": "Eigenfunctions of LSI systems"
+    },
+    "miniLesson": {
+      "summary": "Complex exponentials e^{st} (continuous) and zⁿ (discrete) are eigenfunctions of every LSI system: output shape stays identical, multiplied only by eigenvalue H(s) or H(z).",
+      "formula": "T\\{e^{st}\\} = H(s)\\,e^{st}",
+      "formulaNote": "Compare e^{−0.3t} against a square wave whose corners round off."
+    },
+    "hints": [
+      "Toggle both input buttons above.",
+      "Only e^{st} keeps its exact shape.",
+      "Laplace & Z decompose arbitrary inputs into these eigenfunctions."
+    ],
+    "whyItWorks": {
+      "explanation": "Because shifts simply multiply e^{st} by e^{−sτ}, convolution scales every eigenfunction by a pure complex constant.",
+      "formula": "H(s) = \\int h(\\tau)e^{-s\\tau}d\\tau"
+    },
+    "puzzle": {
+      "eigenfunctionLab": {
+        "prompt": "Compare an eigenfunction input e^{st} against a non-eigenfunction square wave."
+      }
+    }
+  },
+  {
+    "id": "w6-e3",
+    "worldId": "world-6",
+    "order": 3,
+    "title": "ROC Explorer",
+    "subtitle": "Same X(s)/X(z), different Regions of Convergence",
+    "puzzleType": "roc_explorer",
+    "isBoss": false,
+    "xpReward": 270,
+    "syllabus": {
+      "module": "IV",
+      "topic": "Region of convergence (ROC)"
+    },
+    "miniLesson": {
+      "summary": "A rational transform alone is ambiguous until its Region of Convergence (ROC) is specified. Right-sided = causal, left-sided = anti-causal, two-sided = annulus/strip; stability requires including the jω axis or |z| = 1.",
+      "formula": "\\text{Stable} \\iff j\\omega\\text{-axis (or }|z|=1\\text{)} \\subset \\text{ROC}",
+      "formulaNote": "Watch the shaded cyan ROC region relative to the green stability boundary."
+    },
+    "hints": [
+      "Check if the green jω axis or |z|=1 circle sits inside the shaded ROC.",
+      "Outside a pole in z-plane means right-sided causal.",
+      "Between two poles means two-sided."
+    ],
+    "whyItWorks": {
+      "explanation": "The ROC tells you which direction time runs and whether the impulse response decays toward zero.",
+      "formula": "a^n u[n] \\leftrightarrow \\frac{1}{1-az^{-1}},\\; |z|>|a|"
+    },
+    "puzzle": {
+      "rocExplorer": {
+        "rounds": [
+          {
+            "id": "roc-1",
+            "domain": "laplace",
+            "exprTex": "X(s) = \\frac{1}{s + 1}",
+            "rocTex": "ROC: Re(s) > −1 (right-sided)",
+            "rocKind": "right",
+            "poleVal": -1,
+            "signalOptions": [
+              {
+                "label": "Causal decaying exp",
+                "tex": "e^{-t} u(t)"
+              },
+              {
+                "label": "Anti-causal growing",
+                "tex": "-e^{-t} u(-t)"
+              },
+              {
+                "label": "Two-sided pulse",
+                "tex": "e^{-|t|}"
+              }
+            ],
+            "correctSignalIndex": 0,
+            "isCausal": true,
+            "isStable": true,
+            "explanation": "Right-sided ROC includes the green jω axis (Re(s)=0), so it is both causal and BIBO stable."
+          },
+          {
+            "id": "roc-2",
+            "domain": "z",
+            "exprTex": "X(z) = \\frac{1}{1 - 0.5z^{-1}}",
+            "rocTex": "ROC: |z| < 0.5 (inside pole)",
+            "rocKind": "left",
+            "poleVal": 0.5,
+            "signalOptions": [
+              {
+                "label": "Left-sided sequence",
+                "tex": "-(0.5)^n u[-n-1]"
+              },
+              {
+                "label": "Causal sequence",
+                "tex": "(0.5)^n u[n]"
+              },
+              {
+                "label": "Unit impulse",
+                "tex": "\\delta[n]"
+              }
+            ],
+            "correctSignalIndex": 0,
+            "isCausal": false,
+            "isStable": false,
+            "explanation": "Inside |z|<0.5 is anti-causal and does NOT contain the unit circle |z|=1, so unstable."
+          },
+          {
+            "id": "roc-3",
+            "domain": "z",
+            "exprTex": "X(z) = \\frac{1}{(1-0.5z^{-1})(1-2z^{-1})}",
+            "rocTex": "ROC: 0.5 < |z| < 2 (annulus)",
+            "rocKind": "two_sided",
+            "poleVal": 0.5,
+            "pole2Val": 2,
+            "signalOptions": [
+              {
+                "label": "Two-sided stable",
+                "tex": "c_1(0.5)^n u[n] - c_2(2)^n u[-n-1]"
+              },
+              {
+                "label": "Purely causal unstable",
+                "tex": "c_1(0.5)^n u[n] + c_2(2)^n u[n]"
+              },
+              {
+                "label": "Pure cosine",
+                "tex": "\\cos(n)"
+              }
+            ],
+            "correctSignalIndex": 0,
+            "isCausal": false,
+            "isStable": true,
+            "explanation": "The ring 0.5 < |z| < 2 contains the unit circle |z|=1 (stable!), yet is two-sided (non-causal)."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w6-e4",
+    "worldId": "world-6",
+    "order": 4,
+    "title": "Solving Differential Equations with Laplace",
+    "subtitle": "Unilateral Laplace with initial conditions, step by step",
+    "puzzleType": "laplace_solver",
+    "isBoss": false,
+    "xpReward": 275,
+    "syllabus": {
+      "module": "IV",
+      "topic": "Differential equations via Laplace"
+    },
+    "miniLesson": {
+      "summary": "The single-sided Laplace transform embeds initial conditions y(0⁻) straight into algebra, letting you solve complete transient + forced responses via partial fractions.",
+      "formula": "\\mathcal{L}\\{y'(t)\\} = sY(s) - y(0^-)",
+      "formulaNote": "Click Reveal Next Step to walk through every algebraic transformation."
+    },
+    "hints": [
+      "Remember y(0⁻) = 2 enters as −2 on the left side.",
+      "Add 2 to the numerator before dividing by (s+1).",
+      "Invert 1/s → 1 and 1/(s+1) → e^{−t}."
+    ],
+    "whyItWorks": {
+      "explanation": "Differentiation becomes multiplication by s, turning ODEs into simple rational fraction algebra.",
+      "formula": "Y(s) = \\frac{1}{s} + \\frac{1}{s+1}"
+    },
+    "puzzle": {
+      "laplaceSolver": {
+        "equationTex": "\\frac{dy}{dt} + y(t) = u(t)",
+        "initialCondTex": "y(0^-) = 2",
+        "steps": [
+          {
+            "title": "Single-Sided Laplace Transform",
+            "tex": "sY(s) - 2 + Y(s) = \\frac{1}{s}",
+            "note": "Initial condition y(0⁻) = 2 appears directly."
+          },
+          {
+            "title": "Algebraic Isolation",
+            "tex": "Y(s) = \\frac{2s + 1}{s(s + 1)}",
+            "note": "Group (s + 1)Y(s) = 2 + 1/s."
+          },
+          {
+            "title": "Partial Fractions",
+            "tex": "Y(s) = \\frac{1}{s} + \\frac{1}{s + 1}",
+            "note": "Residue at s=0 is 1; residue at s=−1 is 1."
+          },
+          {
+            "title": "Inverse Laplace",
+            "tex": "y(t) = (1 + e^{-t})u(t)",
+            "note": "Starts at y(0)=2 and decays smoothly to steady state 1."
+          }
+        ],
+        "options": [
+          {
+            "label": "Total response",
+            "tex": "(1 + e^{-t})u(t)"
+          },
+          {
+            "label": "Zero-state only",
+            "tex": "(1 - e^{-t})u(t)"
+          },
+          {
+            "label": "Unstable growth",
+            "tex": "(1 + e^{t})u(t)"
+          },
+          {
+            "label": "Pure ramp",
+            "tex": "t\\,u(t)"
+          }
+        ],
+        "correctOptionIndex": 0,
+        "outputKind": "rc_step"
+      }
+    }
+  },
+  {
+    "id": "w6-e5",
+    "worldId": "world-6",
+    "order": 5,
+    "title": "Single vs Double-Sided Z",
+    "subtitle": "Compare unilateral IVP solving against bilateral ROC analysis",
+    "puzzleType": "z_domain_analyzer",
+    "isBoss": false,
+    "xpReward": 270,
+    "syllabus": {
+      "module": "IV",
+      "topic": "Single vs double-sided Z-transform"
+    },
+    "miniLesson": {
+      "summary": "Single-sided (unilateral) Z sums from n = 0 to ∞ to handle initial state y[−1] in causal filters. Double-sided (bilateral) Z sums from −∞ to ∞ to describe general two-sided sequences with explicit ROC.",
+      "formula": "Z^+(z) = \\sum_{n=0}^{\\infty} x[n]z^{-n} \\quad \\text{vs} \\quad Z(z) = \\sum_{n=-\\infty}^{\\infty} x[n]z^{-n}",
+      "formulaNote": "Inspect the pole inside the unit circle alongside both definitions."
+    },
+    "hints": [
+      "Check which transform natively embeds y[−1].",
+      "Bilateral Z handles n < 0 samples.",
+      "Here pole radius |p| = 0.6 < 1 is stable."
+    ],
+    "whyItWorks": {
+      "explanation": "Shifting a unilateral sum pulls out x[−1] cleanly, mirroring how unilateral Laplace pulls out y(0⁻).",
+      "formula": "Z^+\\{y[n-1]\\} = z^{-1}Y^+(z) + y[-1]"
+    },
+    "puzzle": {
+      "zDomainAnalyzer": {
+        "mode": "compare_sided",
+        "equationTex": "y[n] - 0.6y[n-1] = x[n]",
+        "hzTex": "H(z) = \\frac{1}{1 - 0.6z^{-1}}",
+        "poleRadius": 0.6,
+        "poleAngleDeg": 0,
+        "isStable": true,
+        "options": [
+          {
+            "label": "Unilateral Z for y[−1] initial state; causal stable",
+            "tex": "|p|=0.6 < 1"
+          },
+          {
+            "label": "Unilateral Z ignores all initial conditions",
+            "tex": "y[-1]=0"
+          },
+          {
+            "label": "Double-sided Z only works for finite FIR",
+            "tex": "N<4"
+          },
+          {
+            "label": "Pole at 0.6 is unstable",
+            "tex": "|p|>1"
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Unilateral Z embeds initial conditions y[−1] while pole radius 0.6 < 1 guarantees stability."
+      }
+    }
+  },
+  {
+    "id": "w6-e6",
+    "worldId": "world-6",
+    "order": 6,
+    "title": "Z-Domain Analysis",
+    "subtitle": "Inspect complex conjugate poles, ringing h[n], and stability",
+    "puzzleType": "z_domain_analyzer",
+    "isBoss": false,
+    "xpReward": 280,
+    "syllabus": {
+      "module": "IV",
+      "topic": "Z-domain system analysis"
+    },
+    "miniLesson": {
+      "summary": "Complex conjugate poles at r·e^{±jθ} produce damped oscillatory impulse responses h[n] = rⁿ cos(nθ)u[n]. Angle θ sets oscillation frequency; radius r < 1 sets decay rate.",
+      "formula": "H(z) = \\frac{1}{1 - 2r\\cos\\theta\\,z^{-1} + r^2 z^{-2}}",
+      "formulaNote": "Notice the damped cosine stems on the right plot."
+    },
+    "hints": [
+      "Pole radius r = 0.8 lies strictly inside the green unit circle.",
+      "Angle θ = 45° creates oscillations repeating every 8 samples.",
+      "r < 1 implies BIBO stability."
+    ],
+    "whyItWorks": {
+      "explanation": "Conjugate poles reinforce sinusoids near angle θ while shrinking geometrically at rate rⁿ.",
+      "formula": "r = 0.8 < 1 \\implies h[n] \\to 0"
+    },
+    "puzzle": {
+      "zDomainAnalyzer": {
+        "mode": "full_analysis",
+        "equationTex": "y[n] - 1.13y[n-1] + 0.64y[n-2] = x[n]",
+        "hzTex": "H(z) = \\frac{1}{(1 - 0.8e^{j45^\\circ}z^{-1})(1 - 0.8e^{-j45^\\circ}z^{-1})}",
+        "poleRadius": 0.8,
+        "poleAngleDeg": 45,
+        "isStable": true,
+        "options": [
+          {
+            "label": "Damped ringing, BIBO stable",
+            "tex": "h[n] = 0.8^n\\cos(n\\pi/4)u[n]"
+          },
+          {
+            "label": "Unstable growing oscillation",
+            "tex": "h[n] = 1.2^n u[n]"
+          },
+          {
+            "label": "Pure constant step",
+            "tex": "h[n] = u[n]"
+          },
+          {
+            "label": "Single impulse only",
+            "tex": "h[n] = \\delta[n]"
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Poles at 0.8∠±45° produce a stable damped oscillation ringing cleanly to zero."
+      }
+    }
+  },
+  {
+    "id": "w6-l1",
+    "worldId": "world-6",
+    "order": 7,
+    "title": "Laplace s-Plane",
+    "subtitle": "Keep poles in the left half-plane",
+    "puzzleType": "pole_zero_placer",
+    "isBoss": false,
+    "xpReward": 260,
+    "miniLesson": {
+      "summary": "The Laplace transform generalizes Fourier analysis to complex s = σ + jω. For a causal continuous-time system to be stable, every pole must sit strictly in the left half-plane (σ < 0).",
+      "formula": "H(s) = K \\frac{\\prod (s - z_i)}{\\prod (s - p_k)}, \\quad \\operatorname{Re}(p_k) < 0",
+      "formulaNote": "Poles on the right cause exponential blow-up."
+    },
+    "hints": [
+      "Move unstable poles from the right half-plane across the vertical imaginary axis.",
+      "Complex conjugate pairs produce damped oscillation.",
+      "Closer to the imaginary axis means sharper resonance."
+    ],
+    "whyItWorks": {
+      "explanation": "Each pole p = σ + jω contributes e^{σt}cos(ωt); only negative σ decays toward zero as time advances.",
+      "formula": "e^{(\\sigma + j\\omega)t} \\to 0 \\iff \\sigma < 0"
+    },
+    "puzzle": {
+      "phaseLabel": "Phase 4",
+      "previewFormula": "H(s) = \\frac{1}{(s - p_1)(s - p_2)}",
+      "previewSummary": "Interactive s-plane pole-zero placer arrives in Phase 4."
+    },
+    "syllabus": {
+      "module": "IV",
+      "topic": "Laplace transform & s-plane"
+    }
+  },
+  {
+    "id": "w6-l2",
+    "worldId": "world-6",
+    "order": 8,
+    "title": "Z-Transform Unit Circle",
+    "subtitle": "Stabilize discrete poles inside |z| < 1",
+    "puzzleType": "pole_zero_placer",
+    "isBoss": false,
+    "xpReward": 270,
+    "miniLesson": {
+      "summary": "In discrete time, the imaginary axis bends into the unit circle |z| = 1. Causal digital filters are BIBO stable strictly when every pole sits inside the circle.",
+      "formula": "H(z) = \\frac{\\prod (z - z_i)}{\\prod (z - p_k)}, \\quad |p_k| < 1",
+      "formulaNote": "Evaluate frequency response by walking around |z| = 1."
+    },
+    "hints": [
+      "Drag any pole outside radius 1 inward toward the origin.",
+      "A zero placed directly on the unit circle completely notches that frequency.",
+      "Angle θ maps to normalized frequency ω = θ rad/sample."
+    ],
+    "whyItWorks": {
+      "explanation": "A discrete pole at radius r yields impulse terms proportional to r^n; only r < 1 decays over time.",
+      "formula": "r^n \\to 0 \\iff |r| < 1"
+    },
+    "puzzle": {
+      "phaseLabel": "Phase 4",
+      "previewFormula": "H(e^{j\\omega}) = \\left. H(z) \\right|_{z=e^{j\\omega}}",
+      "previewSummary": "Interactive Z-plane unit circle editor arrives in Phase 4."
+    },
+    "syllabus": {
+      "module": "IV",
+      "topic": "Z-transform & unit circle"
+    }
+  },
+  {
+    "id": "w6-l3",
+    "worldId": "world-6",
+    "order": 9,
+    "title": "Low-Pass Sculptor",
+    "subtitle": "Strip high-frequency hiss from a melody",
+    "puzzleType": "filter_designer",
+    "isBoss": false,
+    "xpReward": 280,
+    "miniLesson": {
+      "summary": "Filters pass desired frequency bands while attenuating unwanted noise. A low-pass filter lets slow signals through and suppresses everything above cutoff frequency f_c.",
+      "formula": "|H(f)| = \\frac{1}{\\sqrt{1 + (f/f_c)^{2N}}}",
+      "formulaNote": "Higher filter order N creates a steeper roll-off slope."
+    },
+    "hints": [
+      "Inspect the live FFT spectrum to separate the signal peak from the noise peak.",
+      "Place cutoff frequency f_c cleanly between them.",
+      "Increase filter order if noise leaks through the transition band."
+    ],
+    "whyItWorks": {
+      "explanation": "Multiplying the spectrum by H(f) suppresses noise bins while leaving the useful tone intact.",
+      "formula": "Y(f) = H(f) \\cdot (S(f) + N(f))"
+    },
+    "puzzle": {
+      "phaseLabel": "Phase 4",
+      "previewFormula": "f_{\\text{signal}} < f_c < f_{\\text{noise}}",
+      "previewSummary": "Interactive Filter Designer bench arrives in Phase 4."
+    },
+    "syllabus": {
+      "module": "IV",
+      "topic": "Low-pass filter design"
+    }
+  },
+  {
+    "id": "w6-l4",
+    "worldId": "world-6",
+    "order": 10,
+    "title": "Notch & Band-Pass",
+    "subtitle": "Eliminate 60 Hz hum without muting voice",
+    "puzzleType": "filter_designer",
+    "isBoss": false,
+    "xpReward": 290,
+    "miniLesson": {
+      "summary": "When interference sits tightly at one frequency—like 60 Hz power-line hum—a surgical notch filter removes that narrow band while leaving surrounding tones crisp.",
+      "formula": "z_{\\text{notch}} = e^{\\pm j 2\\pi f_0 / f_s}",
+      "formulaNote": "Placing poles just inside the notch zeros narrows the cut."
+    },
+    "hints": [
+      "Locate the narrow interfering spike in the spectrum.",
+      "Center the notch right over that spike.",
+      "Use high Q (narrow width) to preserve nearby signal energy."
+    ],
+    "whyItWorks": {
+      "explanation": "Conjugate zeros on the unit circle drive |H(e^{jω})| exactly to zero at the interference frequency.",
+      "formula": "Q = \\frac{f_0}{\\Delta f}"
+    },
+    "puzzle": {
+      "phaseLabel": "Phase 4",
+      "previewFormula": "H_{\\text{notch}}(e^{j\\omega_0}) = 0",
+      "previewSummary": "Interactive notch filter designer arrives in Phase 4."
+    },
+    "syllabus": {
+      "module": "IV",
+      "topic": "Notch & band-pass filters"
+    }
+  },
+  {
+    "id": "w6-l5",
+    "worldId": "world-6",
+    "order": 11,
+    "title": "Boss: Transform Grandmaster",
+    "subtitle": "Defeat the Module IV Boss to unlock World 7: Sampling & Reconstruction",
+    "puzzleType": "quick_quiz",
+    "isBoss": true,
+    "bossHp": 4,
+    "xpReward": 500,
+    "miniLesson": {
+      "summary": "The final exam of SignalQuest. Stabilize poles, sculpt a multi-band filter, and diagnose FFT peaks to claim the Pole-Zero Architect badge.",
+      "formula": "H(z) = \\frac{Y(z)}{X(z)} \\iff y[n] = (x * h)[n]",
+      "formulaNote": "Every world's concepts converge here."
+    },
+    "hints": [
+      "Check stability first: poles must satisfy |p| < 1.",
+      "Place zeros near unwanted frequencies and poles near desired peaks.",
+      "Remember the FFT runs in O(N log N) vs. direct DFT's O(N²)."
+    ],
+    "whyItWorks": {
+      "explanation": "Combining time, frequency, Laplace, and Z-domain views gives you complete command over real-world signal processing systems.",
+      "formula": "\\mathcal{O}(N \\log N) \\ll \\mathcal{O}(N^2)"
+    },
+    "puzzle": {
+      "quiz": {
+        "timeLimitSec": 90,
+        "questions": [
+          {
+            "id": "w6b-1",
+            "prompt": "Laplace reduces to the Fourier Transform along which line?",
+            "options": [
+              "Re(s) = σ = 0 (imaginary axis)",
+              "Im(s) = 0",
+              "Re(s) = +1",
+              "|s| = 1"
+            ],
+            "correctIndex": 0,
+            "explanation": "Setting s = jω evaluates the exact Fourier transform."
+          },
+          {
+            "id": "w6b-2",
+            "prompt": "What makes a rational causal Z-system BIBO stable?",
+            "options": [
+              "All poles strictly inside |z| < 1",
+              "All zeros at 0",
+              "At least one pole outside |z| = 1",
+              "ROC excludes unit circle"
+            ],
+            "correctIndex": 0,
+            "explanation": "Unit circle must sit inside the causal exterior ROC."
+          },
+          {
+            "id": "w6b-3",
+            "prompt": "Which transform embeds initial condition y(0⁻) directly?",
+            "options": [
+              "Single-sided (unilateral) Laplace",
+              "Double-sided Laplace",
+              "DFT",
+              "Continuous convolution"
+            ],
+            "correctIndex": 0,
+            "explanation": "Unilateral Laplace turns dy/dt into sY(s) − y(0⁻)."
+          },
+          {
+            "id": "w6b-4",
+            "prompt": "Which input passes through an LSI system unchanged in shape?",
+            "options": [
+              "Complex exponential e^{st} / zⁿ",
+              "Square wave",
+              "Unit step",
+              "Triangle pulse"
+            ],
+            "correctIndex": 0,
+            "explanation": "Complex exponentials are eigenfunctions of LSI systems."
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "IV",
+      "topic": "Transforms grandmaster boss"
+    }
+  }
+]

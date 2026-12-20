@@ -1,0 +1,6 @@
+{
+  "name": "SignalQuest",
+  "description": "Learn Signals and Systems from basics to advanced by clearing interactive visual puzzle levels across six worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

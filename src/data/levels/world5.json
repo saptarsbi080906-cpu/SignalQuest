@@ -1,0 +1,798 @@
+[
+  {
+    "id": "w5-l1",
+    "worldId": "world-5",
+    "order": 1,
+    "title": "Build a Square Wave",
+    "subtitle": "Stack odd Fourier harmonics and observe Gibbs overshoot",
+    "puzzleType": "harmonic_builder",
+    "isBoss": false,
+    "xpReward": 220,
+    "miniLesson": {
+      "summary": "A square wave is built strictly from odd harmonics (1, 3, 5, 7, 9) whose amplitudes shrink as 1/k. Adding more harmonics sharpens the vertical edges while leaving a stubborn ~9% ringing overshoot—the Gibbs phenomenon.",
+      "formula": "x_{\\text{sq}}(t) = \\frac{4}{\\pi}\\sum_{k\\,\\text{odd}} \\frac{1}{k}\\sin(2\\pi k f_0 t)",
+      "formulaNote": "Leave even harmonics at zero to preserve symmetry."
+    },
+    "hints": [
+      "Only odd harmonics (k = 1, 3, 5, 7, 9) contribute to a square wave.",
+      "Start with k=1 ≈ 1.27, k=3 ≈ 0.42, k=5 ≈ 0.25, k=7 ≈ 0.18, k=9 ≈ 0.14.",
+      "Click the Auto-fill button on the slider deck to reveal exact coefficients."
+    ],
+    "whyItWorks": {
+      "explanation": "Orthogonal odd harmonics reinforce the flat tops and steepen the jumps together, converging in energy while exhibiting Gibbs overshoot at discontinuities.",
+      "formula": "a_k = \\frac{4}{\\pi k} \\quad (k = 1, 3, 5, \\dots)"
+    },
+    "puzzle": {
+      "harmonicBuilder": {
+        "allowPhaseFlip": true,
+        "targets": [
+          {
+            "wave": "square",
+            "label": "Square Wave",
+            "formulaTex": "\\frac{4}{\\pi}\\sum_{k\\,\\text{odd}}\\frac{1}{k}\\sin(k\\omega_0 t)",
+            "errorThresholdPct": 24,
+            "showGibbs": true
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "III",
+      "topic": "Fourier series & Gibbs phenomenon"
+    },
+    "section": "Fourier Series & Transform"
+  },
+  {
+    "id": "w5-l2",
+    "worldId": "world-5",
+    "order": 2,
+    "title": "Triangle and Sawtooth",
+    "subtitle": "Compare 1/k² roll-off with all-harmonic 1/k ramps",
+    "puzzleType": "harmonic_builder",
+    "isBoss": false,
+    "xpReward": 240,
+    "miniLesson": {
+      "summary": "Triangle waves are continuous, so their odd harmonics decay rapidly as 1/k² with alternating signs (+, −, +). Sawtooth waves carry both even and odd harmonics decaying as 1/k.",
+      "formula": "|a_k|_{\\text{tri}} \\propto \\frac{1}{k^2}, \\quad |a_k|_{\\text{saw}} \\propto \\frac{1}{k}",
+      "formulaNote": "Use the + / − phase toggle next to each slider to invert signs."
+    },
+    "hints": [
+      "Triangle uses odd harmonics with alternating signs: k=1 (+0.81), k=3 (−0.09), k=5 (+0.03).",
+      "Sawtooth uses every harmonic k = 1..10 with alternating signs: 2/(πk).",
+      "Use Auto-fill anytime to inspect the exact harmonic spectrum bar chart."
+    ],
+    "whyItWorks": {
+      "explanation": "Smoother waveforms need less high-frequency energy: continuous corners (triangle) roll off quadratically, while sharp jumps (sawtooth) decay slowly as 1/k.",
+      "formula": "\\text{Tri: }\\frac{8}{\\pi^2}\\sum_{k\\,\\text{odd}}\\frac{(-1)^{(k-1)/2}}{k^2}\\sin(k\\omega_0 t)"
+    },
+    "puzzle": {
+      "harmonicBuilder": {
+        "allowPhaseFlip": true,
+        "targets": [
+          {
+            "wave": "triangle",
+            "label": "Triangle Wave",
+            "formulaTex": "\\frac{8}{\\pi^2}\\sum_{k\\,\\text{odd}}\\frac{(-1)^{(k-1)/2}}{k^2}\\sin(k\\omega_0 t)",
+            "errorThresholdPct": 22
+          },
+          {
+            "wave": "sawtooth",
+            "label": "Sawtooth Wave",
+            "formulaTex": "\\frac{2}{\\pi}\\sum_{k=1}^{10}\\frac{(-1)^{k-1}}{k}\\sin(k\\omega_0 t)",
+            "errorThresholdPct": 34
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "III",
+      "topic": "Triangle & sawtooth spectra"
+    },
+    "section": "Fourier Series & Transform"
+  },
+  {
+    "id": "w5-m1",
+    "worldId": "world-5",
+    "order": 3,
+    "section": "Fourier Series & Transform",
+    "title": "Periodic Input to LSI",
+    "subtitle": "See commensurate sinusoids scaled in magnitude and phase",
+    "puzzleType": "frequency_response",
+    "isBoss": false,
+    "xpReward": 220,
+    "syllabus": {
+      "module": "III",
+      "topic": "Periodic inputs to LSI systems"
+    },
+    "miniLesson": {
+      "summary": "When a periodic sum of sinusoids enters an LSI system, every tone emerges at its exact original frequency—scaled by |H(jω)| and shifted by ∠H(jω).",
+      "formula": "y(t) = \\sum_k A_k |H(j\\omega_k)| \\cos(\\omega_k t + \\angle H(j\\omega_k))",
+      "formulaNote": "Switch systems to hear/see different magnitude and phase shifts."
+    },
+    "hints": [
+      "Try switching between RC Low-Pass and High-Pass.",
+      "Compare output amplitude with |H(jω)|.",
+      "No new frequencies are created."
+    ],
+    "whyItWorks": {
+      "explanation": "Superposition and eigenfunction scaling mean each sinusoidal component passes independently through H(jω).",
+      "formula": "e^{j\\omega t} \\to H(j\\omega) e^{j\\omega t}"
+    },
+    "puzzle": {
+      "frequencyResponse": {
+        "mode": "periodic",
+        "defaultSystem": "rc_lpf",
+        "prompt": "Inspect how each commensurate sinusoid (1 and 2 rad/s) is scaled and phase-shifted by H(jω)."
+      }
+    }
+  },
+  {
+    "id": "w5-m2",
+    "worldId": "world-5",
+    "order": 4,
+    "section": "Fourier Series & Transform",
+    "title": "Semi-Periodic Input",
+    "subtitle": "Explore non-repeating cos(t) + cos(√2·t) through LSI systems",
+    "puzzleType": "frequency_response",
+    "isBoss": false,
+    "xpReward": 225,
+    "syllabus": {
+      "module": "III",
+      "topic": "Semi-periodic inputs"
+    },
+    "miniLesson": {
+      "summary": "A sum of sinusoids with an irrational frequency ratio (like ω₂/ω₁ = √2) never repeats exactly—it is semi-periodic (almost periodic)—yet LSI frequency response handles it effortlessly.",
+      "formula": "x(t) = \\cos(t) + 0.7\\cos(\\sqrt{2}\\,t)",
+      "formulaNote": "Irrational frequency ratios never align to a common period T."
+    },
+    "hints": [
+      "Check whether ω₂/ω₁ = √2 is rational.",
+      "Frequency response works even without periodicity.",
+      "Both frequencies survive in y(t)."
+    ],
+    "whyItWorks": {
+      "explanation": "Because √2 is irrational, no finite T makes both cosines return to 0 together—yet H(jω) evaluates cleanly at every ω.",
+      "formula": "\\omega_2 / \\omega_1 = \\sqrt{2} \\notin \\mathbb{Q}"
+    },
+    "puzzle": {
+      "frequencyResponse": {
+        "mode": "semi_periodic",
+        "defaultSystem": "bandpass",
+        "prompt": "Compare Periodic vs Semi-Periodic inputs through the resonant filter."
+      }
+    }
+  },
+  {
+    "id": "w5-m3",
+    "worldId": "world-5",
+    "order": 5,
+    "section": "Fourier Series & Transform",
+    "title": "Frequency Response from h",
+    "subtitle": "Connect H(jω) directly to the Fourier Transform of h(t)",
+    "puzzleType": "frequency_response",
+    "isBoss": false,
+    "xpReward": 225,
+    "syllabus": {
+      "module": "III",
+      "topic": "Frequency response & impulse response"
+    },
+    "miniLesson": {
+      "summary": "The frequency response H(jω) is simply the Fourier Transform of the impulse response h(t). Time-domain convolution becomes clean frequency multiplication.",
+      "formula": "H(j\\omega) = \\int_{-\\infty}^{\\infty} h(t) e^{-j\\omega t}\\,dt",
+      "formulaNote": "Switch to Pure Delay to inspect constant |H|=1 with linear phase."
+    },
+    "hints": [
+      "H(jω) is a system property independent of x(t).",
+      "Impulse response and frequency response are a Fourier pair.",
+      "Try Pure Delay to see flat |H(jω)|."
+    ],
+    "whyItWorks": {
+      "explanation": "Feeding e^{jωt} into the convolution integral factors e^{jωt} straight outside, leaving the exact Fourier Transform of h(t).",
+      "formula": "H(j\\omega) = \\mathcal{F}\\{h(t)\\}"
+    },
+    "puzzle": {
+      "frequencyResponse": {
+        "mode": "from_h",
+        "defaultSystem": "allpass_delay",
+        "prompt": "Inspect Pure Delay and answer how H(jω) connects to h(t)."
+      }
+    }
+  },
+  {
+    "id": "w5-m4",
+    "worldId": "world-5",
+    "order": 6,
+    "section": "Fourier Series & Transform",
+    "title": "Fourier Transform Pairs",
+    "subtitle": "Rect↔Sinc, Exponential, Gaussian, Impulse, and Cosine gallery",
+    "puzzleType": "fourier_pairs",
+    "isBoss": false,
+    "xpReward": 235,
+    "syllabus": {
+      "module": "III",
+      "topic": "Fourier transform pairs & properties"
+    },
+    "miniLesson": {
+      "summary": "Explore classic Fourier transform pairs and observe how time shifting creates a linear phase ramp, time compression stretches the spectrum, and modulation shifts energy to ±ωc.",
+      "formula": "x(at - t_0)\\cos(\\omega_c t) \\xleftrightarrow{\\mathcal{F}} \\text{shifted & scaled } X(j\\omega)",
+      "formulaNote": "Drag all three property sliders to build instant intuition."
+    },
+    "hints": [
+      "Select Gaussian to see its self-similar bell curve.",
+      "Increase Time Scale a > 1 and watch |X(jω)| spread wider.",
+      "Modulation splits the spectrum into two sidebands at ±ωc."
+    ],
+    "whyItWorks": {
+      "explanation": "Tighter localization in time demands higher-frequency components, keeping the time-bandwidth product bounded.",
+      "formula": "x(at) \\xleftrightarrow{\\mathcal{F}} \\frac{1}{|a|} X(j\\omega/a)"
+    },
+    "puzzle": {
+      "fourierPairs": {
+        "mode": "gallery",
+        "prompt": "Explore the 5 canonical pairs and adjust Shift, Scale, and Modulation sliders."
+      }
+    }
+  },
+  {
+    "id": "w5-m5",
+    "worldId": "world-5",
+    "order": 7,
+    "section": "Fourier Series & Transform",
+    "title": "Convolution ↔ Multiplication",
+    "subtitle": "Visualize duality between time convolution and frequency products",
+    "puzzleType": "fourier_pairs",
+    "isBoss": false,
+    "xpReward": 240,
+    "syllabus": {
+      "module": "III",
+      "topic": "Convolution & multiplication property"
+    },
+    "miniLesson": {
+      "summary": "Convolving two signals in time equals multiplying their spectra pointwise—and multiplying two signals in time equals convolving their spectra.",
+      "formula": "x(t) * h(t) \\xleftrightarrow{\\mathcal{F}} X(j\\omega)\\cdot H(j\\omega)",
+      "formulaNote": "Toggle both directions above to compare rectangle, triangle, and sinc²."
+    },
+    "hints": [
+      "rect * rect gives a triangle in time, whose spectrum is sinc².",
+      "Multiplication in one domain means convolution in the other.",
+      "This theorem is why FFT-based filtering is blazing fast."
+    ],
+    "whyItWorks": {
+      "explanation": "Exponentials convert shifts into scalar phase factors, diagonalizing convolution completely in the frequency domain.",
+      "formula": "Y(j\\omega) = X(j\\omega) H(j\\omega)"
+    },
+    "puzzle": {
+      "fourierPairs": {
+        "mode": "conv_mul",
+        "prompt": "Toggle Time Convolution vs Time Multiplication and confirm the spectral effect."
+      }
+    }
+  },
+  {
+    "id": "w5-m6",
+    "worldId": "world-5",
+    "order": 8,
+    "section": "Fourier Series & Transform",
+    "title": "Magnitude and Phase",
+    "subtitle": "Distort phase while keeping magnitude identical",
+    "puzzleType": "mag_phase_lab",
+    "isBoss": false,
+    "xpReward": 235,
+    "syllabus": {
+      "module": "III",
+      "topic": "Magnitude and phase response"
+    },
+    "miniLesson": {
+      "summary": "Two waveforms can share the exact same magnitude spectrum yet look totally different if their phase spectrum changes. Only linear phase preserves shape while delaying the wave.",
+      "formula": "X(j\\omega) = |X(j\\omega)| e^{j\\angle X(j\\omega)}",
+      "formulaNote": "Compare Linear Phase vs Nonlinear Phase Distortion buttons."
+    },
+    "hints": [
+      "Click Linear Phase to see a pure undistorted time shift.",
+      "Click Nonlinear Phase Distortion to watch peaks scramble.",
+      "Constant group delay means slope dφ/dω is constant."
+    ],
+    "whyItWorks": {
+      "explanation": "If ∠H(jω) = −ω·t₀, every frequency experiences the identical time delay t₀, keeping all harmonics locked together.",
+      "formula": "\\tau_g(\\omega) = -\\frac{d\\angle H}{d\\omega}"
+    },
+    "puzzle": {
+      "magPhaseLab": {
+        "prompt": "Adjust harmonic magnitude and phase independently to test linear vs nonlinear phase."
+      }
+    }
+  },
+  {
+    "id": "w5-m7",
+    "worldId": "world-5",
+    "order": 9,
+    "section": "Fourier Series & Transform",
+    "title": "Duality",
+    "subtitle": "Swap time and frequency shapes across classic Fourier pairs",
+    "puzzleType": "duality_puzzle",
+    "isBoss": false,
+    "xpReward": 235,
+    "syllabus": {
+      "module": "III",
+      "topic": "Fourier domain duality"
+    },
+    "miniLesson": {
+      "summary": "Because the forward and inverse Fourier integrals look nearly identical, every transform pair spawns a twin pair with time and frequency swapped!",
+      "formula": "x(t) \\leftrightarrow X(j\\omega) \\implies X(t) \\leftrightarrow 2\\pi x(-\\omega)",
+      "formulaNote": "Watch out for the 2π factor when swapping domains."
+    },
+    "hints": [
+      "A rect pulse in time yields a sinc in frequency—so a sinc in time yields a rect in frequency!",
+      "An impulse δ(t) transforms to constant 1—so constant 1 transforms to 2πδ(ω).",
+      "Even functions satisfy x(−ω) = x(ω)."
+    ],
+    "whyItWorks": {
+      "explanation": "Symmetry between e^{−jωt} and e^{+jωt} mirrors every pair across domains with a 2π scaling factor.",
+      "formula": "\\operatorname{sinc}(Wt/\\pi) \\leftrightarrow \\operatorname{rect}(\\omega / 2W)"
+    },
+    "puzzle": {
+      "dualityPuzzle": {
+        "rounds": [
+          {
+            "id": "dual-1",
+            "givenLabel": "Rect ↔ Sinc",
+            "givenTex": "\\operatorname{rect}(t/T) \\leftrightarrow T\\operatorname{sinc}(\\omega T / 2\\pi)",
+            "options": [
+              {
+                "label": "Sinc ↔ Rect",
+                "tex": "\\operatorname{sinc}(Wt/\\pi) \\leftrightarrow \\operatorname{rect}(\\omega/2W)"
+              },
+              {
+                "label": "Sinc ↔ Impulse",
+                "tex": "\\operatorname{sinc}(t) \\leftrightarrow \\delta(\\omega)"
+              },
+              {
+                "label": "Sinc ↔ Exponential",
+                "tex": "\\operatorname{sinc}(t) \\leftrightarrow e^{-|\\omega|}"
+              },
+              {
+                "label": "Sinc ↔ Cosine",
+                "tex": "\\operatorname{sinc}(t) \\leftrightarrow \\cos(\\omega)"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": "Swapping roles turns a bandlimited ideal sinc pulse into a crisp brick-wall rectangle in frequency."
+          },
+          {
+            "id": "dual-2",
+            "givenLabel": "Impulse ↔ Constant",
+            "givenTex": "\\delta(t) \\leftrightarrow 1",
+            "options": [
+              {
+                "label": "Constant ↔ Impulse",
+                "tex": "1 \\leftrightarrow 2\\pi\\delta(\\omega)"
+              },
+              {
+                "label": "Constant ↔ Rect",
+                "tex": "1 \\leftrightarrow \\operatorname{rect}(\\omega)"
+              },
+              {
+                "label": "Constant ↔ Sinc",
+                "tex": "1 \\leftrightarrow \\operatorname{sinc}(\\omega)"
+              },
+              {
+                "label": "Constant ↔ Ramp",
+                "tex": "1 \\leftrightarrow \\omega"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": "A pure DC signal puts 100% of its spectral energy at ω = 0."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w5-b1",
+    "worldId": "world-5",
+    "order": 10,
+    "section": "Fourier Series & Transform",
+    "title": "Boss: Transform Keeper",
+    "subtitle": "Clear 3 Fourier Series & Transform questions to enter Discrete Frequency Tools",
+    "puzzleType": "quick_quiz",
+    "isBoss": true,
+    "bossHp": 3,
+    "xpReward": 340,
+    "syllabus": {
+      "module": "III",
+      "topic": "Fourier transform boss"
+    },
+    "miniLesson": {
+      "summary": "Prove mastery over Section 1—frequency response, duality, phase linearity, and convolution—to unlock Discrete Frequency Tools.",
+      "formula": "Y(j\\omega) = H(j\\omega)\\,X(j\\omega)",
+      "formulaNote": "3 questions protect the Section 1 gate."
+    },
+    "hints": [
+      "Linear phase yields pure shift.",
+      "Convolution in time equals multiplication in frequency.",
+      "Semi-periodic sums stay non-repeating yet preserve all tones."
+    ],
+    "whyItWorks": {
+      "explanation": "Continuous Fourier analysis sets the exact foundation for DTFT, DFT, and FFT tools next.",
+      "formula": "x * h \\leftrightarrow X \\cdot H"
+    },
+    "puzzle": {
+      "quiz": {
+        "timeLimitSec": 75,
+        "questions": [
+          {
+            "id": "w5b1-1",
+            "prompt": "What is the Fourier dual of δ(t) ↔ 1?",
+            "options": [
+              "1 ↔ 2πδ(ω)",
+              "1 ↔ sinc(ω)",
+              "1 ↔ rect(ω)",
+              "1 ↔ e^{−ω}"
+            ],
+            "correctIndex": 0,
+            "explanation": "Constant DC concentrates all energy at ω = 0."
+          },
+          {
+            "id": "w5b1-2",
+            "prompt": "Which phase response preserves pulse shape without distortion?",
+            "options": [
+              "Linear phase −ω·t₀",
+              "Random phase",
+              "Quadratic phase",
+              "Zero magnitude"
+            ],
+            "correctIndex": 0,
+            "explanation": "Linear phase gives constant group delay across frequencies."
+          },
+          {
+            "id": "w5b1-3",
+            "prompt": "Passing cos(t)+cos(√2·t) through an LSI system outputs:",
+            "options": [
+              "Both exact frequencies scaled/shifted by H(jω)",
+              "A single merged sine",
+              "Only DC",
+              "A strictly periodic wave"
+            ],
+            "correctIndex": 0,
+            "explanation": "LSI systems never generate or alter frequencies."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w5-l3",
+    "worldId": "world-5",
+    "order": 11,
+    "title": "Read the Spectrum",
+    "subtitle": "Match time-domain waveforms to their FFT magnitude",
+    "puzzleType": "spectrum_reader",
+    "isBoss": false,
+    "xpReward": 230,
+    "miniLesson": {
+      "summary": "The Discrete Fourier Transform splits any signal into frequency spikes. A pure cosine forms a single sharp peak (or ±f₀ pair), a sum of two sines forms two distinct spikes, and a rectangular pulse produces a spreading sinc envelope.",
+      "formula": "X[k] = \\sum_{n=0}^{N-1} x[n]\\,e^{-j2\\pi kn/N}",
+      "formulaNote": "Narrower pulses in time stretch wider in frequency."
+    },
+    "hints": [
+      "Count the distinct tone frequencies in the wave before checking spike counts.",
+      "A single flat rectangular pulse always yields a central lobe plus decaying sinc sidelobes.",
+      "Check frequency axis values (0 Hz to 14 Hz) to tell 4 Hz apart from 9 Hz."
+    ],
+    "whyItWorks": {
+      "explanation": "Time and frequency are dual views of the exact same energy: localization in one domain spreads energy across the other.",
+      "formula": "\\operatorname{rect}(t/T) \\xleftrightarrow{\\mathcal{F}} T\\operatorname{sinc}(fT)"
+    },
+    "puzzle": {
+      "spectrumReader": {
+        "rounds": [
+          {
+            "id": "spec-1",
+            "label": "Sum of Two Sines",
+            "timePreset": "two_sines",
+            "formulaTex": "0.9\\sin(4\\pi t) + 0.65\\sin(12\\pi t)",
+            "optionPresets": [
+              "pure_cosine",
+              "two_sines",
+              "rect_pulse",
+              "dc_plus_sine"
+            ],
+            "correctIndex": 1,
+            "explanation": "Two distinct spikes sit precisely at f = 2 Hz (stronger) and f = 6 Hz (smaller)."
+          },
+          {
+            "id": "spec-2",
+            "label": "Rectangular Pulse",
+            "timePreset": "rect_pulse",
+            "formulaTex": "x(t) = 1.5\\,\\operatorname{rect}\\!\\left(\\tfrac{t-0.5}{0.3}\\right)",
+            "optionPresets": [
+              "two_sines",
+              "high_freq_sine",
+              "rect_pulse",
+              "pure_cosine"
+            ],
+            "correctIndex": 2,
+            "explanation": "A rectangular pulse transforms into a |sinc(f)| spectrum with a main lobe and decaying side lobes."
+          },
+          {
+            "id": "spec-3",
+            "label": "Pure 4 Hz Cosine",
+            "timePreset": "pure_cosine",
+            "formulaTex": "x(t) = 1.3\\cos(8\\pi t)",
+            "optionPresets": [
+              "pure_cosine",
+              "high_freq_sine",
+              "dc_plus_sine",
+              "narrow_pulse"
+            ],
+            "correctIndex": 0,
+            "explanation": "A single tone concentrates all its positive-frequency energy into one sharp impulse at 4 Hz."
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "III",
+      "topic": "DFT/FFT magnitude spectrum"
+    },
+    "section": "Discrete Frequency Tools"
+  },
+  {
+    "id": "w5-m8",
+    "worldId": "world-5",
+    "order": 12,
+    "section": "Discrete Frequency Tools",
+    "title": "DTFT",
+    "subtitle": "Inspect the 2π-periodic DTFT sampled by the N-point DFT",
+    "puzzleType": "dtft_dft_explorer",
+    "isBoss": false,
+    "xpReward": 240,
+    "syllabus": {
+      "module": "III",
+      "topic": "Discrete-Time Fourier Transform (DTFT)"
+    },
+    "miniLesson": {
+      "summary": "Because time is discrete, the DTFT X(e^{jω}) is continuous and strictly 2π-periodic in ω. The N-point DFT evaluates uniform samples of that exact DTFT curve.",
+      "formula": "X(e^{j\\omega}) = \\sum_{n=-\\infty}^{\\infty} x[n] e^{-j\\omega n}",
+      "formulaNote": "Drag the zero-padding slider to watch DFT stems trace the DTFT denser."
+    },
+    "hints": [
+      "Higher N adds zero-padding interpolation points.",
+      "The DTFT curve itself never changes when you zero-pad.",
+      "Bins sit at ω_k = 2πk/N."
+    ],
+    "whyItWorks": {
+      "explanation": "Zero-padding samples the underlying DTFT curve more finely without changing true spectral resolution.",
+      "formula": "X[k] = X(e^{j2\\pi k / N})"
+    },
+    "puzzle": {
+      "dtftDftExplorer": {
+        "mode": "dtft",
+        "sequence": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prompt": "Slide DFT Size N from 8 to 64 and watch stems sample the continuous DTFT."
+      }
+    }
+  },
+  {
+    "id": "w5-m9",
+    "worldId": "world-5",
+    "order": 13,
+    "section": "Discrete Frequency Tools",
+    "title": "DFT & Leakage",
+    "subtitle": "Compare bin-aligned vs leaking tones with a Hann window",
+    "puzzleType": "dtft_dft_explorer",
+    "isBoss": false,
+    "xpReward": 250,
+    "syllabus": {
+      "module": "III",
+      "topic": "Discrete Fourier Transform (DFT) & leakage"
+    },
+    "miniLesson": {
+      "summary": "When a finite frame cuts a sine wave at a non-integer number of cycles, sharp endpoint jumps spill energy into neighboring DFT bins—spectral leakage. Windowing tapers those edges smoothly.",
+      "formula": "w_{\\text{Hann}}[n] = 0.5\\left(1 - \\cos\\frac{2\\pi n}{L-1}\\right)",
+      "formulaNote": "Toggle 3.4 cycles vs 3.0 cycles and flip the Hann window ON/OFF."
+    },
+    "hints": [
+      "Click 3.4 cycles to trigger leakage sidelobes.",
+      "Turn Hann Window ON to crush sidelobes.",
+      "Windowing trades a slightly wider main lobe for dramatically cleaner noise floors."
+    ],
+    "whyItWorks": {
+      "explanation": "Multiplying by a smooth window in time convolves the spectrum with a low-sidelobe kernel instead of a harsh sinc.",
+      "formula": "x_w[n] = x[n]\\cdot w[n]"
+    },
+    "puzzle": {
+      "dtftDftExplorer": {
+        "mode": "dft_leakage",
+        "sequence": [
+          1,
+          0,
+          -1,
+          0
+        ],
+        "prompt": "Toggle between bin-aligned and leaking frequencies, then apply the Hann window."
+      }
+    }
+  },
+  {
+    "id": "w5-m10",
+    "worldId": "world-5",
+    "order": 14,
+    "section": "Discrete Frequency Tools",
+    "title": "Parseval's Theorem",
+    "subtitle": "Prove energy matches identically in time and frequency",
+    "puzzleType": "parseval_check",
+    "isBoss": false,
+    "xpReward": 245,
+    "syllabus": {
+      "module": "III",
+      "topic": "Parseval's Theorem"
+    },
+    "miniLesson": {
+      "summary": "The Fourier Transform is energy-conserving: summing |x[n]|² in time equals (1/N) times the sum of |X[k]|² in frequency—for every possible signal.",
+      "formula": "\\sum_{n=0}^{N-1} |x[n]|^2 = \\frac{1}{N} \\sum_{k=0}^{N-1} |X[k]|^2",
+      "formulaNote": "Click any stem on the left plot to reshape x[n] and watch both energies track together."
+    },
+    "hints": [
+      "Reshape any stem and verify error remains ~0.",
+      "Read the conserved energy number displayed in both panels.",
+      "Enter that value to pass."
+    ],
+    "whyItWorks": {
+      "explanation": "The DFT matrix (normalized by 1/√N) is unitary, so it rotates the signal vector without stretching its length.",
+      "formula": "\\|\\mathbf{x}\\|_2^2 = \\frac{1}{N}\\|\\mathbf{X}\\|_2^2"
+    },
+    "puzzle": {
+      "parsevalCheck": {
+        "signalPreset": "rect",
+        "samples": [
+          2,
+          1,
+          -1,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        "prompt": "Edit any sample height if you like, then verify the conserved energy E."
+      }
+    }
+  },
+  {
+    "id": "w5-m11",
+    "worldId": "world-5",
+    "order": 15,
+    "section": "Discrete Frequency Tools",
+    "title": "Signal Space",
+    "subtitle": "2D projections, Gram-Schmidt, and orthogonal Fourier bases",
+    "puzzleType": "orthogonal_basis",
+    "isBoss": false,
+    "xpReward": 255,
+    "syllabus": {
+      "module": "III",
+      "topic": "Signal space & orthogonal bases"
+    },
+    "miniLesson": {
+      "summary": "Signals behave like vectors in a Hilbert space. Inner products measure similarity, Gram-Schmidt builds perpendicular axes, and distinct sine harmonics satisfy ⟨sin(mt), sin(nt)⟩ = 0.",
+      "formula": "\\langle f, g \\rangle = \\int_0^{2\\pi} f(t) g(t)\\,dt",
+      "formulaNote": "Explore 2D projection steps and test m ≠ n on the Fourier sliders."
+    },
+    "hints": [
+      "Step through 1. Vectors → 2. Projection → 3. Gram-Schmidt.",
+      "Try m = 1, n = 2 vs m = 2, n = 2.",
+      "Zero inner product means orthogonal (perpendicular)."
+    ],
+    "whyItWorks": {
+      "explanation": "Orthogonality lets every Fourier coefficient be computed independently without cross-interference between harmonics.",
+      "formula": "\\langle \\sin(mt), \\sin(nt) \\rangle = 0\\;(m\\neq n)"
+    },
+    "puzzle": {
+      "orthogonalBasis": {
+        "prompt": "Test vector projections, Gram-Schmidt orthogonalization, and Fourier sine inner products."
+      }
+    }
+  },
+  {
+    "id": "w5-b2",
+    "worldId": "world-5",
+    "order": 16,
+    "title": "Boss: Alias Slayer",
+    "subtitle": "4 mixed Aliasing & Spectrum rounds to unlock World 6",
+    "puzzleType": "frequency_boss",
+    "isBoss": true,
+    "bossHp": 4,
+    "xpReward": 420,
+    "miniLesson": {
+      "summary": "Defeat the Alias Slayer by clearing four alternating Aliasing Rescue and Spectrum Reader challenges with 3 boss hearts. Clearing this boss unlocks World 6 (Transforms Boss World).",
+      "formula": "f_s \\ge 2f_{\\max}, \\quad X(f) = \\mathcal{F}\\{x(t)\\}",
+      "formulaNote": "Every cleared round deals 1 damage to the boss shield."
+    },
+    "hints": [
+      "Always compute Nyquist = 2 × f₀ before locking the slider.",
+      "Count frequency spikes carefully and check DC (0 Hz) energy.",
+      "Use |f₀ − k·fs| folded below fs / 2 for alias calculations."
+    ],
+    "whyItWorks": {
+      "explanation": "Mastering both spectral reading and Nyquist sampling protects every real-world ADC, audio interface, and communications receiver from aliasing artifacts.",
+      "formula": "f_{\\text{Nyquist}} = f_s / 2"
+    },
+    "puzzle": {
+      "frequencyBoss": {
+        "maxHeartsOverride": 3,
+        "rounds": [
+          {
+            "kind": "aliasing",
+            "aliasing": {
+              "mode": "min_fs",
+              "f0": 7,
+              "initialFs": 8,
+              "maxFsSlider": 24,
+              "prompt": "Rescue this 7 Hz wave from aliasing!",
+              "explanationTex": "f_s \\ge 2(7) = 14\\,\\text{Hz}"
+            }
+          },
+          {
+            "kind": "spectrum",
+            "spectrum": {
+              "id": "boss-spec-1",
+              "label": "DC Offset + 3 Hz Cosine",
+              "timePreset": "dc_plus_sine",
+              "formulaTex": "0.8 + 0.9\\cos(6\\pi t)",
+              "optionPresets": [
+                "pure_cosine",
+                "dc_plus_sine",
+                "two_sines",
+                "rect_pulse"
+              ],
+              "correctIndex": 1,
+              "explanation": "The constant 0.8 produces a strong spike at 0 Hz alongside the 3 Hz cosine peak."
+            }
+          },
+          {
+            "kind": "aliasing",
+            "aliasing": {
+              "mode": "identify_alias",
+              "f0": 9,
+              "initialFs": 12,
+              "fixedFs": 12,
+              "prompt": "Identify the aliased frequency of a 9 Hz wave sampled at 12 Hz:",
+              "explanationTex": "f_{\\text{alias}} = |9 - 12| = 3\\,\\text{Hz}"
+            }
+          },
+          {
+            "kind": "spectrum",
+            "spectrum": {
+              "id": "boss-spec-2",
+              "label": "Narrow Pulse",
+              "timePreset": "narrow_pulse",
+              "formulaTex": "x(t) = 1.8\\,\\operatorname{rect}\\!\\left(\\tfrac{t-0.5}{0.1}\\right)",
+              "optionPresets": [
+                "high_freq_sine",
+                "pure_cosine",
+                "narrow_pulse",
+                "dc_plus_sine"
+              ],
+              "correctIndex": 2,
+              "explanation": "A very narrow time pulse stretches a broad, slowly decaying sinc envelope across the spectrum."
+            }
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "III",
+      "topic": "Discrete frequency boss"
+    },
+    "section": "Discrete Frequency Tools"
+  }
+]

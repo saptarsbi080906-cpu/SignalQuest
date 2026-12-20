@@ -1,0 +1,502 @@
+[
+  {
+    "id": "w1-l1",
+    "worldId": "world-1",
+    "order": 1,
+    "title": "Meet the Sine",
+    "subtitle": "Match amplitude, frequency, and phase",
+    "puzzleType": "match_wave",
+    "isBoss": false,
+    "xpReward": 120,
+    "miniLesson": {
+      "summary": "Every sinusoidal signal is defined by three knobs. Amplitude A stretches peak height, frequency f sets cycles per second, and phase φ slides the wave left or right without altering its shape.",
+      "formula": "x(t) = A \\sin(2\\pi f t + \\phi)",
+      "formulaNote": "Positive phase shifts the waveform earlier (to the left)."
+    },
+    "hints": [
+      "Read peak height first to lock amplitude A.",
+      "Count full cycles between t = 0 and t = 1 s to determine frequency f in Hz.",
+      "Target is amplitude 1.5, frequency 2.0 Hz, and phase +90° (π/2 rad)."
+    ],
+    "whyItWorks": {
+      "explanation": "Matching A, f, and φ drives the residual waveform difference to zero at every instant. Adding +90° converts sin(2πft) directly into cos(2πft).",
+      "formula": "\\sin(2\\pi f t + \\tfrac{\\pi}{2}) = \\cos(2\\pi f t)"
+    },
+    "puzzle": {
+      "matchWave": {
+        "waveType": "sine",
+        "targetAmplitude": 1.5,
+        "targetFrequency": 2,
+        "targetPhaseDeg": 90,
+        "initialAmplitude": 1,
+        "initialFrequency": 1,
+        "initialPhaseDeg": 0,
+        "similarityThreshold": 95,
+        "errorTolerancePct": 5,
+        "tMin": 0,
+        "tMax": 2
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Sinusoidal signals (A, f, φ)"
+    }
+  },
+  {
+    "id": "w1-l1b",
+    "worldId": "world-1",
+    "order": 2,
+    "title": "Signals Around Us",
+    "subtitle": "Classify real-world signals by domain, dimension, and randomness",
+    "puzzleType": "signal_matcher",
+    "isBoss": false,
+    "xpReward": 130,
+    "syllabus": {
+      "module": "I",
+      "topic": "Real-world signal classification"
+    },
+    "miniLesson": {
+      "summary": "Signals can be continuous-time (CT) or discrete-time (DT), 1D (like speech over time) or 2D (like an image across x and y), and deterministic (predictable by formula) or random.",
+      "formula": "x(t) \\text{ (CT 1D)}, \\quad I[m, n] \\text{ (DT 2D)}",
+      "formulaNote": "Most real-world sensors capture random signals that we later sample into DT."
+    },
+    "hints": [
+      "An image has two spatial axes (width × height), making it 2D.",
+      "Stock prices are recorded at discrete trading ticks and cannot be predicted exactly.",
+      "ECG, speech, temperature, and radar echoes vary unpredictably with real events."
+    ],
+    "whyItWorks": {
+      "explanation": "Knowing whether a signal is CT/DT, 1D/2D, or deterministic/random determines which mathematical tools (ODEs, difference equations, image filters, or statistics) apply.",
+      "formula": "\\text{Classification} \\to \\text{Tool Selection}"
+    },
+    "puzzle": {
+      "signalMatcher": {
+        "items": [
+          {
+            "id": "ecg",
+            "name": "ECG heartbeat trace",
+            "domain": "CT",
+            "dims": "1D",
+            "nature": "Random",
+            "note": "Voltage varies continuously in time with natural heart-rate variability."
+          },
+          {
+            "id": "speech",
+            "name": "Microphone speech",
+            "domain": "CT",
+            "dims": "1D",
+            "nature": "Random",
+            "note": "Air pressure varies continuously in time and is unpredictable."
+          },
+          {
+            "id": "image",
+            "name": "Digital photograph",
+            "domain": "DT",
+            "dims": "2D",
+            "nature": "Random",
+            "note": "Discrete pixel grid spanning horizontal and vertical coordinates."
+          },
+          {
+            "id": "radar",
+            "name": "Radar echo waveform",
+            "domain": "CT",
+            "dims": "1D",
+            "nature": "Random",
+            "note": "Continuous reflected wave containing target return plus noise."
+          },
+          {
+            "id": "stock",
+            "name": "Daily stock price",
+            "domain": "DT",
+            "dims": "1D",
+            "nature": "Random",
+            "note": "Sampled once per trading tick/day and inherently stochastic."
+          },
+          {
+            "id": "temp",
+            "name": "Outdoor temperature",
+            "domain": "CT",
+            "dims": "1D",
+            "nature": "Random",
+            "note": "Physical quantity evolving continuously over time."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w1-l1c",
+    "worldId": "world-1",
+    "order": 3,
+    "title": "Analog or Digital",
+    "subtitle": "Explore sampling, quantization error, and 4 signal classes",
+    "puzzleType": "quantizer_lab",
+    "isBoss": false,
+    "xpReward": 140,
+    "syllabus": {
+      "module": "I",
+      "topic": "Sampling and quantization (4 classes)"
+    },
+    "miniLesson": {
+      "summary": "Digitizing a signal involves two distinct steps: sampling discretizes time, and quantization discretizes amplitude into 2^B levels. Each extra bit adds roughly 6 dB of signal-to-quantization-noise ratio.",
+      "formula": "\\text{Levels} = 2^B, \\quad \\text{SQNR} \\approx 6.02B + 1.76\\,\\text{dB}",
+      "formulaNote": "Toggle all four signal classes to compare waveforms and error."
+    },
+    "hints": [
+      "Digital means BOTH sampled in time AND quantized in amplitude.",
+      "Increasing bit depth B shrinks the red quantization error e(t).",
+      "Select Digital, set fs ≥ 16 Hz, and set B ≥ 4 bits."
+    ],
+    "whyItWorks": {
+      "explanation": "Separating time sampling from amplitude quantization explains why analog-to-digital converters trade bandwidth (fs) against dynamic range (bit depth B).",
+      "formula": "e(t) = x_q(t) - x(t)"
+    },
+    "puzzle": {
+      "quantizerLab": {
+        "signalFreqHz": 2,
+        "initialFs": 12,
+        "initialBits": 2,
+        "targetClass": "digital",
+        "minBitsRequired": 4,
+        "minFsRequired": 16,
+        "prompt": "Inspect all 4 classes, then switch to Digital with fs ≥ 16 Hz and B ≥ 4 bits to reduce quantization error."
+      }
+    }
+  },
+  {
+    "id": "w1-l2",
+    "worldId": "world-1",
+    "order": 4,
+    "title": "Even or Odd",
+    "subtitle": "Mirror the plot around t = 0 to classify symmetry",
+    "puzzleType": "symmetry_mirror",
+    "isBoss": false,
+    "xpReward": 140,
+    "miniLesson": {
+      "summary": "A signal is even if flipping it horizontally leaves it identical, and odd if flipping both horizontally and vertically makes it overlap. Most real signals are neither—they split into an even plus an odd part.",
+      "formula": "x(-t) = x(t)\\text{ (even)}, \\quad x(-t) = -x(t)\\text{ (odd)}",
+      "formulaNote": "Toggle Mirror x(-t) and Negate -x to test overlap visually."
+    },
+    "hints": [
+      "Click Mirror x(-t) first: if the dashed curve covers the original completely, the signal is even.",
+      "If it doesn't match, toggle Negate -x as well to test for odd symmetry.",
+      "If neither overlay lands on top of x(t), classify the signal as Neither."
+    ],
+    "whyItWorks": {
+      "explanation": "Even functions reflect symmetrically across the vertical axis; odd functions rotate 180° around the origin and must satisfy x(0) = 0.",
+      "formula": "x(t) = \\tfrac{x(t)+x(-t)}{2} + \\tfrac{x(t)-x(-t)}{2}"
+    },
+    "puzzle": {
+      "symmetryMirror": {
+        "rounds": [
+          {
+            "id": "sym-1",
+            "label": "Scaled Cosine",
+            "formulaTex": "x(t) = 1.4\\cos(0.8\\pi t)",
+            "shape": "cos",
+            "answer": "even",
+            "explanation": "Mirroring horizontally leaves cosine unchanged: cos(-θ) = cos(θ)."
+          },
+          {
+            "id": "sym-2",
+            "label": "Scaled Sine",
+            "formulaTex": "x(t) = 1.4\\sin(0.8\\pi t)",
+            "shape": "sin",
+            "answer": "odd",
+            "explanation": "Mirroring both horizontally and vertically aligns sine identically: -sin(-θ) = sin(θ)."
+          },
+          {
+            "id": "sym-3",
+            "label": "Time-Multiplied Sine",
+            "formulaTex": "x(t) = 0.55\\,t\\sin(0.7\\pi t)",
+            "shape": "t_sin_t",
+            "answer": "even",
+            "explanation": "Both t and sin(t) are odd, and Odd × Odd = Even."
+          },
+          {
+            "id": "sym-4",
+            "label": "One-Sided Exponential",
+            "formulaTex": "x(t) = 1.6\\,e^{-0.7(t+0.2)}\\,u(t+0.2)",
+            "shape": "exp_decay",
+            "answer": "neither",
+            "explanation": "Neither x(-t) nor -x(-t) overlaps the one-sided decay."
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Even and odd signals"
+    }
+  },
+  {
+    "id": "w1-l3",
+    "worldId": "world-1",
+    "order": 5,
+    "title": "Periodic or Not",
+    "subtitle": "Drag the period marker to find T₀",
+    "puzzleType": "period_finder",
+    "isBoss": false,
+    "xpReward": 150,
+    "miniLesson": {
+      "summary": "A signal is periodic if shifting it by a fixed positive period T₀ reproduces the exact same curve everywhere. If the amplitude decays or drifts forever, it is aperiodic (not periodic).",
+      "formula": "x(t - T_0) = x(t) \\quad \\forall t",
+      "formulaNote": "The smallest positive T₀ that repeats identically is the fundamental period."
+    },
+    "hints": [
+      "Drag the vertical marker until the dashed copy x(t - T) snaps onto the original curve.",
+      "For a sum of two sinusoids, the fundamental period is the LCM of their individual periods.",
+      "If decaying peaks prevent x(t - T) from ever matching the original height, mark it Not Periodic."
+    ],
+    "whyItWorks": {
+      "explanation": "Fundamental frequency f₀ = 1/T₀ only exists when a single smallest positive shift aligns every cycle identically across all time.",
+      "formula": "T_{\\text{sum}} = \\operatorname{lcm}(T_1, T_2)"
+    },
+    "puzzle": {
+      "periodFinder": {
+        "rounds": [
+          {
+            "id": "per-1",
+            "label": "Pure Sine Wave",
+            "formulaTex": "x(t) = 1.4\\sin(\\pi t)",
+            "shape": "sine_2s",
+            "isPeriodic": true,
+            "targetPeriod": 2,
+            "toleranceSec": 0.25,
+            "explanation": "Since ω = π rad/s, T₀ = 2π / π = 2.0 seconds."
+          },
+          {
+            "id": "per-2",
+            "label": "Two-Tone Sum",
+            "formulaTex": "x(t) = \\sin(\\pi t) + 0.75\\cos(\\tfrac{\\pi}{2} t)",
+            "shape": "combo_4s",
+            "isPeriodic": true,
+            "targetPeriod": 4,
+            "toleranceSec": 0.3,
+            "explanation": "Individual periods are 2 s and 4 s; lcm(2, 4) = 4.0 seconds."
+          },
+          {
+            "id": "per-3",
+            "label": "Damped Cosine",
+            "formulaTex": "x(t) = 1.8\\,e^{-0.45(t+1)}\\cos(1.4\\pi t)",
+            "shape": "damped_aperiodic",
+            "isPeriodic": false,
+            "toleranceSec": 0.25,
+            "explanation": "Decaying amplitude means no shift T > 0 can recreate the original peaks."
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Periodic and aperiodic signals"
+    }
+  },
+  {
+    "id": "w1-l4",
+    "worldId": "world-1",
+    "order": 6,
+    "title": "Energy vs Power",
+    "subtitle": "Classify 4 signals in a quick-fire quiz",
+    "puzzleType": "quick_quiz",
+    "isBoss": false,
+    "xpReward": 160,
+    "miniLesson": {
+      "summary": "Energy signals have finite total squared area (E < ∞) and zero average power. Power signals continue indefinitely with finite non-zero average power (0 < P < ∞) and infinite energy.",
+      "formula": "E = \\int_{-\\infty}^{\\infty} |x(t)|^2 dt, \\quad P = \\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^{T}|x(t)|^2 dt",
+      "formulaNote": "For A·cos(ωt), average power is always A² / 2."
+    },
+    "hints": [
+      "Finite-duration pulses and decaying exponentials are energy signals.",
+      "Constant DC levels, steps, and eternal sinusoids are power signals.",
+      "Average power of a single sinusoid depends only on amplitude A, never on frequency."
+    ],
+    "whyItWorks": {
+      "explanation": "Energy measures total finite strength while power measures average strength per second across infinite time.",
+      "formula": "P_{\\text{sinusoid}} = \\frac{A^2}{2}"
+    },
+    "puzzle": {
+      "quiz": {
+        "timeLimitSec": 75,
+        "questions": [
+          {
+            "id": "w1-l4-q1",
+            "prompt": "Classify x(t) = 4 cos(10πt):",
+            "formula": "P = A^2 / 2",
+            "options": [
+              "Power signal (P = 8)",
+              "Energy signal (E = 8)",
+              "Power signal (P = 16)",
+              "Neither"
+            ],
+            "correctIndex": 0,
+            "explanation": "Periodic forever with A = 4, so P = 4² / 2 = 8 and E = ∞."
+          },
+          {
+            "id": "w1-l4-q2",
+            "prompt": "Classify a single 2-second rectangular pulse of height 3:",
+            "options": [
+              "Energy signal (E = 18)",
+              "Power signal (P = 9)",
+              "Both energy and power",
+              "Neither"
+            ],
+            "correctIndex": 0,
+            "explanation": "Finite duration gives finite energy E = 3² × 2 = 18 and average power P = 0."
+          },
+          {
+            "id": "w1-l4-q3",
+            "prompt": "Classify the unit step signal u(t):",
+            "formula": "u(t) = 1 \\text{ for } t > 0",
+            "options": [
+              "Power signal (P = 0.5)",
+              "Energy signal (E = 0.5)",
+              "Power signal (P = 1)",
+              "Neither"
+            ],
+            "correctIndex": 0,
+            "explanation": "u(t) equals 1 on half the time axis (t > 0), so its average power is 0.5."
+          },
+          {
+            "id": "w1-l4-q4",
+            "prompt": "Classify x(t) = e^{2t} u(t) (growing exponential):",
+            "options": [
+              "Neither energy nor power",
+              "Power signal",
+              "Energy signal",
+              "Both"
+            ],
+            "correctIndex": 0,
+            "explanation": "Because it diverges as t → ∞, both total energy and average power are infinite."
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Energy and power signals"
+    }
+  },
+  {
+    "id": "w1-l5",
+    "worldId": "world-1",
+    "order": 7,
+    "title": "Boss: Signal Detective",
+    "subtitle": "7 mixed signal, quantization & symmetry questions to unlock World 2",
+    "puzzleType": "quick_quiz",
+    "isBoss": true,
+    "bossHp": 7,
+    "xpReward": 320,
+    "miniLesson": {
+      "summary": "Final exam for World 1. Combine amplitude, phase, symmetry, periodicity, and energy-power knowledge across 5 rapid-fire questions to shatter the Signal Detective's shield and unlock World 2.",
+      "formula": "x(t) = x_e(t) + x_o(t), \\quad T_0 = 1/f_0",
+      "formulaNote": "Each correct answer deals 1 damage to the boss shield."
+    },
+    "hints": [
+      "Replace t with -t to quickly verify even/odd symmetry.",
+      "Convert angular frequency ω to period using T = 2π / ω.",
+      "Watch for orthogonal sinusoids: their average powers simply add."
+    ],
+    "whyItWorks": {
+      "explanation": "Recognizing symmetry, periodicity, phase, and energy/power traits on sight turns difficult transform problems into fast visual checks.",
+      "formula": "T_{\\text{sum}} = \\operatorname{lcm}(T_1, T_2)"
+    },
+    "puzzle": {
+      "quiz": {
+        "timeLimitSec": 100,
+        "questions": [
+          {
+            "id": "w1-b-q1",
+            "prompt": "Which signal has fundamental period T = 0.5 s?",
+            "options": [
+              "sin(4πt)",
+              "sin(2πt)",
+              "sin(πt)",
+              "sin(8πt)"
+            ],
+            "correctIndex": 0,
+            "explanation": "ω = 4π rad/s means f = 2 Hz, so T = 1/2 = 0.5 s."
+          },
+          {
+            "id": "w1-b-q2",
+            "prompt": "For any odd continuous signal x(t), what is x(0)?",
+            "options": [
+              "0",
+              "1",
+              "-1",
+              "Undefined"
+            ],
+            "correctIndex": 0,
+            "explanation": "Odd symmetry requires x(0) = -x(0), forcing x(0) = 0."
+          },
+          {
+            "id": "w1-b-q3",
+            "prompt": "Average power of x(t) = 2 sin(5t) + 2 cos(5t) is:",
+            "formula": "P = \\tfrac{A_1^2}{2} + \\tfrac{A_2^2}{2}",
+            "options": [
+              "4",
+              "8",
+              "2",
+              "16"
+            ],
+            "correctIndex": 0,
+            "explanation": "Orthogonal sine and cosine powers add: 2²/2 + 2²/2 = 4."
+          },
+          {
+            "id": "w1-b-q4",
+            "prompt": "What is the symmetry of x(t) = t³ + sin(t)?",
+            "options": [
+              "Odd",
+              "Even",
+              "Neither",
+              "Constant"
+            ],
+            "correctIndex": 0,
+            "explanation": "The sum of two odd functions is always odd."
+          },
+          {
+            "id": "w1-b-q5",
+            "prompt": "Which phase shift turns sin(2πft) into -sin(2πft)?",
+            "options": [
+              "+180° (π rad)",
+              "+90° (π/2 rad)",
+              "+45° (π/4 rad)",
+              "+270° (3π/2 rad)"
+            ],
+            "correctIndex": 0,
+            "explanation": "Adding π radians inverts the polarity of every point on the sine wave."
+          },
+          {
+            "id": "w1-b-q6",
+            "prompt": "A digital photograph is best classified as which signal type?",
+            "options": [
+              "DT · 2D · Random",
+              "CT · 1D · Deterministic",
+              "DT · 1D · Random",
+              "CT · 2D · Deterministic"
+            ],
+            "correctIndex": 0,
+            "explanation": "A digital photo stores discrete pixel values across two spatial axes (height and width)."
+          },
+          {
+            "id": "w1-b-q7",
+            "prompt": "How many amplitude quantization levels does a 4-bit ADC provide?",
+            "formula": "L = 2^B",
+            "options": [
+              "16 levels",
+              "8 levels",
+              "4 levels",
+              "32 levels"
+            ],
+            "correctIndex": 0,
+            "explanation": "With B = 4 bits, L = 2^4 = 16 distinct amplitude levels."
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "World 1 mastery check"
+    }
+  }
+]

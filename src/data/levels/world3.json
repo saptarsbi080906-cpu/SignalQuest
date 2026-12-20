@@ -1,0 +1,610 @@
+[
+  {
+    "id": "w3-l1",
+    "worldId": "world-3",
+    "order": 1,
+    "title": "Linear or Not",
+    "subtitle": "Probe y=2x, y=x², and y=x+1 for superposition",
+    "puzzleType": "classify_system",
+    "isBoss": false,
+    "xpReward": 180,
+    "miniLesson": {
+      "summary": "A system is linear only when both scaling and addition pass straight through. Test each block with the Sum input: pure gain passes, while squaring and DC offsets break superposition.",
+      "formula": "T\\{a x_1 + b x_2\\} = a T\\{x_1\\} + b T\\{x_2\\}",
+      "formulaNote": "Zero input must always produce zero output."
+    },
+    "hints": [
+      "Inject the Sum input to check for cross-terms or unexpected DC offsets.",
+      "Pure scaling y(t) = 2x(t) obeys both additivity and homogeneity.",
+      "Adding +1 causes y(0) = 1 ≠ 0, breaking linearity immediately."
+    ],
+    "whyItWorks": {
+      "explanation": "Linear systems never invent new frequencies or offsets; their response to a sum equals the sum of individual responses.",
+      "formula": "T\\{0\\} = 0"
+    },
+    "puzzle": {
+      "classifySystem": {
+        "systems": [
+          {
+            "systemKey": "gain_2",
+            "label": "Pure Gain",
+            "equationTex": "y(t) = 2x(t)",
+            "description": "Constant amplifier with gain 2.",
+            "focusProperty": "linear",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": true,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "Multiplying by constant 2 distributes cleanly over sums and scaling.",
+              "timeInvariant": "Gain 2 does not vary with clock time t.",
+              "causal": "Uses only the present input value x(t).",
+              "memoryless": "Needs no past or future samples.",
+              "stable": "|x(t)| ≤ M guarantees |y(t)| ≤ 2M."
+            }
+          },
+          {
+            "systemKey": "square",
+            "label": "Squarer",
+            "equationTex": "y(t) = x(t)^2",
+            "description": "Instantaneous squaring circuit.",
+            "focusProperty": "linear",
+            "answerKey": {
+              "linear": false,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": true,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "Doubling input quadruples output; cross-term 2x₁x₂ breaks additivity.",
+              "timeInvariant": "Delaying input delays output identically.",
+              "causal": "Depends only on present instant t.",
+              "memoryless": "Needs only x(t) right now.",
+              "stable": "|x(t)| ≤ M guarantees |y(t)| ≤ M²."
+            }
+          },
+          {
+            "systemKey": "plus_one",
+            "label": "DC Offset",
+            "equationTex": "y(t) = x(t) + 1",
+            "description": "Pass-through with constant +1 bias.",
+            "focusProperty": "linear",
+            "answerKey": {
+              "linear": false,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": true,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "When x(t) = 0, y(t) = 1 ≠ 0, violating homogeneity.",
+              "timeInvariant": "The +1 offset is constant in time.",
+              "causal": "Depends only on present input x(t).",
+              "memoryless": "Requires no past or future samples.",
+              "stable": "|x(t)| ≤ M guarantees |y(t)| ≤ M + 1."
+            }
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "System linearity"
+    }
+  },
+  {
+    "id": "w3-l1b",
+    "worldId": "world-3",
+    "order": 2,
+    "title": "Additivity vs Homogeneity",
+    "subtitle": "Spot systems that pass one rule yet fail the other",
+    "puzzleType": "quick_quiz",
+    "isBoss": false,
+    "xpReward": 185,
+    "syllabus": {
+      "module": "I",
+      "topic": "Additivity vs homogeneity"
+    },
+    "miniLesson": {
+      "summary": "Linearity demands BOTH additivity and homogeneity. Surprisingly, some systems satisfy one without the other—like y(t) = Re{x(t)}, which is additive and real-homogeneous yet fails complex scaling!",
+      "formula": "T\\{x_1+x_2\\}=T\\{x_1\\}+T\\{x_2\\}, \\quad T\\{ax\\}=aT\\{x\\}",
+      "formulaNote": "Test complex scalars j and sums separately."
+    },
+    "hints": [
+      "For y(t) = |x(t)|, try scaling x by −1 to test homogeneity.",
+      "Re{x₁ + x₂} = Re{x₁} + Re{x₂}, so additivity holds.",
+      "Multiplying x by complex j rotates real into imaginary, breaking complex homogeneity."
+    ],
+    "whyItWorks": {
+      "explanation": "Checking additivity and homogeneity individually prevents subtle traps when classifying complex-valued or ratio-based systems.",
+      "formula": "\\operatorname{Re}\\{j\\cdot 1\\} = 0 \\neq j\\cdot\\operatorname{Re}\\{1\\}"
+    },
+    "puzzle": {
+      "quiz": {
+        "timeLimitSec": 75,
+        "questions": [
+          {
+            "id": "ah-1",
+            "prompt": "Does y(t) = Re{x(t)} satisfy additivity?",
+            "options": [
+              "Yes, Re{x₁+x₂} = Re{x₁}+Re{x₂}",
+              "No, real parts multiply",
+              "Only when x is zero",
+              "Only in discrete time"
+            ],
+            "correctIndex": 0,
+            "explanation": "Taking the real part distributes cleanly across addition, even though it fails complex homogeneity."
+          },
+          {
+            "id": "ah-2",
+            "prompt": "For y(t) = |x(t)|, which check breaks homogeneity?",
+            "options": [
+              "Scaling by −1 gives |−x| = |x| ≠ −|x|",
+              "Setting x = 0",
+              "Shifting in time",
+              "Adding two positive waves"
+            ],
+            "correctIndex": 0,
+            "explanation": "Homogeneity requires sign preservation: T{−x} must equal −T{x}."
+          },
+          {
+            "id": "ah-3",
+            "prompt": "Which system obeys real scaling T{ax}=aT{x} yet breaks additivity?",
+            "formula": "y(t) = x(t)^2 / x(t-1)",
+            "options": [
+              "y(t) = x(t)² / x(t-1)",
+              "y(t) = 3x(t)",
+              "y(t) = x(t-2)",
+              "y(t) = 0"
+            ],
+            "correctIndex": 0,
+            "explanation": "Scaling x by a cancels out (a²/a = a), yet sums create uncancelled cross-terms."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w3-l2",
+    "worldId": "world-3",
+    "order": 3,
+    "title": "Time-Invariant or Not",
+    "subtitle": "Compare y(t)=x(t-2), y(t)=t·x(t), and y(t)=x(2t)",
+    "puzzleType": "classify_system",
+    "isBoss": false,
+    "xpReward": 190,
+    "miniLesson": {
+      "summary": "A system is time-invariant if delaying the input delays the output identically. Explicit factors of t or time-scaling like x(2t) distort timing and break time-invariance.",
+      "formula": "x(t-t_0) \\longrightarrow y(t-t_0)",
+      "formulaNote": "Compare shifted input responses closely."
+    },
+    "hints": [
+      "A pure delay x(t - 2) shifts every event equally, so it is time-invariant.",
+      "Multiplying by t makes gain grow with clock time—definitely time-variant.",
+      "Time compression x(2t) changes duration, breaking both time-invariance and causality."
+    ],
+    "whyItWorks": {
+      "explanation": "Time-invariance means the rules of the system never change from one second to the next.",
+      "formula": "T\\{x(t-t_0)\\} = y(t-t_0)"
+    },
+    "puzzle": {
+      "classifySystem": {
+        "systems": [
+          {
+            "systemKey": "delay_2",
+            "label": "Pure Delay",
+            "equationTex": "y(t) = x(t - 2)",
+            "description": "Two-second delay line.",
+            "focusProperty": "timeInvariant",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": false,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "Pure delay obeys superposition completely.",
+              "timeInvariant": "Shifting input adds identically to the delay.",
+              "causal": "Uses only past input from 2 seconds ago.",
+              "memoryless": "Must store input for 2 seconds.",
+              "stable": "Output amplitude matches input bounds exactly."
+            }
+          },
+          {
+            "systemKey": "time_mul",
+            "label": "Ramp Multiplier",
+            "equationTex": "y(t) = t \\cdot x(t)",
+            "description": "Time-varying gain equal to clock time t.",
+            "focusProperty": "timeInvariant",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": false,
+              "causal": true,
+              "memoryless": true,
+              "stable": false
+            },
+            "explanations": {
+              "linear": "Multiplying by t distributes over scaled sums.",
+              "timeInvariant": "Gain depends directly on t, breaking time-invariance.",
+              "causal": "Uses only current input x(t).",
+              "memoryless": "No past or future samples needed.",
+              "stable": "Bounded step input u(t) yields unbounded ramp t·u(t)."
+            }
+          },
+          {
+            "systemKey": "scale_2t",
+            "label": "Time Compressor",
+            "equationTex": "y(t) = x(2t)",
+            "description": "2× playback speed compressor.",
+            "focusProperty": "timeInvariant",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": false,
+              "causal": false,
+              "memoryless": false,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "Time scaling distributes over sums of inputs.",
+              "timeInvariant": "Delaying input before scaling differs from scaling first.",
+              "causal": "At t = 1 it reads future input x(2).",
+              "memoryless": "References time 2t instead of present t.",
+              "stable": "Output samples come straight from bounded x."
+            }
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Time-invariance"
+    }
+  },
+  {
+    "id": "w3-l3",
+    "worldId": "world-3",
+    "order": 4,
+    "title": "Causal and Memoryless",
+    "subtitle": "Spot future peeking and stored past samples",
+    "puzzleType": "classify_system",
+    "isBoss": false,
+    "xpReward": 190,
+    "miniLesson": {
+      "summary": "Memoryless systems use only the present input x(t). Causal systems may use present and past inputs—never future ones like x(t + 1).",
+      "formula": "y(t) = f(x(\\tau)), \\quad \\tau \\le t",
+      "formulaNote": "Every memoryless system is automatically causal."
+    },
+    "hints": [
+      "Inject Unit Step: if y(t) jumps before t = 0, the system is non-causal.",
+      "Any reference to x[n - 1] requires memory, even though it stays causal.",
+      "Memoryless means strictly x(t) or x[n] with zero offset."
+    ],
+    "whyItWorks": {
+      "explanation": "Physical real-time hardware can buffer past samples (memory) but cannot anticipate future inputs (non-causal).",
+      "formula": "\\text{Memoryless} \\implies \\text{Causal}"
+    },
+    "puzzle": {
+      "classifySystem": {
+        "systems": [
+          {
+            "systemKey": "advance",
+            "label": "Time Advance",
+            "equationTex": "y(t) = x(t + 1)",
+            "description": "One-second lookahead predictor.",
+            "focusProperty": "causal",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": true,
+              "causal": false,
+              "memoryless": false,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "Pure shift obeys superposition.",
+              "timeInvariant": "Shift amount +1 never changes with t.",
+              "causal": "At t = 0 it needs future input x(1).",
+              "memoryless": "Depends on instant t + 1, not t.",
+              "stable": "Amplitude bounds remain unchanged."
+            }
+          },
+          {
+            "systemKey": "moving_sum",
+            "label": "Two-Tap Sum",
+            "equationTex": "y[n] = x[n] + x[n - 1]",
+            "description": "Discrete filter summing present and previous sample.",
+            "isDiscrete": true,
+            "focusProperty": "memoryless",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": false,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "Constant-coefficient sum obeys superposition.",
+              "timeInvariant": "Weights (1, 1) are fixed for all n.",
+              "causal": "Only uses present x[n] and past x[n - 1].",
+              "memoryless": "Must store x[n - 1], so it has memory.",
+              "stable": "If |x[n]| ≤ M then |y[n]| ≤ 2M."
+            }
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Causality and memory"
+    }
+  },
+  {
+    "id": "w3-l4",
+    "worldId": "world-3",
+    "order": 5,
+    "title": "Stability (BIBO)",
+    "subtitle": "Watch a bounded step blow up an accumulator",
+    "puzzleType": "classify_system",
+    "isBoss": false,
+    "xpReward": 200,
+    "miniLesson": {
+      "summary": "BIBO stability requires every bounded input to produce a bounded output. Inject Unit Step into the accumulator below and watch the output climb endlessly.",
+      "formula": "y[n] = \\sum_{k=-\\infty}^{n} x[k]",
+      "formulaNote": "Compare an unbounded accumulator to a bounded nonlinearity."
+    },
+    "hints": [
+      "Inject Unit Step on the accumulator: constant 1 sums into an ever-growing ramp.",
+      "For y(t) = cos(x(t)), cosine is always trapped between -1 and +1.",
+      "Memoryless cosine is non-linear yet rock-solid BIBO stable."
+    ],
+    "whyItWorks": {
+      "explanation": "Accumulators keep adding positive area forever for a bounded step input, whereas bounded output functions clamp extremes naturally.",
+      "formula": "|x| \\le M \\implies |\\cos(x)| \\le 1"
+    },
+    "puzzle": {
+      "classifySystem": {
+        "systems": [
+          {
+            "systemKey": "accum",
+            "label": "Accumulator",
+            "equationTex": "y[n] = \\sum_{k=-\\infty}^{n} x[k]",
+            "description": "Running discrete sum of all past inputs.",
+            "isDiscrete": true,
+            "focusProperty": "stable",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": false,
+              "stable": false
+            },
+            "explanations": {
+              "linear": "Running summation distributes over scaled sums.",
+              "timeInvariant": "Summing past values behaves identically at every index.",
+              "causal": "Sums only k ≤ n (present and past).",
+              "memoryless": "Must remember the entire running sum.",
+              "stable": "Bounded step input u[n] produces unbounded ramp n + 1."
+            }
+          },
+          {
+            "systemKey": "cos_x",
+            "label": "Cosine Shaper",
+            "equationTex": "y(t) = \\cos(x(t))",
+            "description": "Instantaneous bounded cosine wave-shaper.",
+            "focusProperty": "stable",
+            "answerKey": {
+              "linear": false,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": true,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "cos(0) = 1 ≠ 0, breaking linearity.",
+              "timeInvariant": "Delaying input delays output identically.",
+              "causal": "Only uses present value x(t).",
+              "memoryless": "Requires zero stored history.",
+              "stable": "Output is always trapped inside [-1, +1]."
+            }
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "BIBO stability"
+    }
+  },
+  {
+    "id": "w3-l4b",
+    "worldId": "world-3",
+    "order": 6,
+    "title": "Realizable or Not",
+    "subtitle": "Why an ideal low-pass filter cannot run in real time",
+    "puzzleType": "quick_quiz",
+    "isBoss": false,
+    "xpReward": 195,
+    "syllabus": {
+      "module": "I",
+      "topic": "Physical realizability"
+    },
+    "miniLesson": {
+      "summary": "A physically realizable real-time system must be causal and stable. The ideal brick-wall low-pass filter has impulse response h(t) = sinc(t), which stretches forever into negative time (t < 0)—so real hardware must approximate it.",
+      "formula": "h_{\\text{ideal}}(t) = 2f_c\\,\\operatorname{sinc}(2f_c t) \\neq 0 \\quad (t < 0)",
+      "formulaNote": "Delayed windowed FIR filters approximate ideal responses causally."
+    },
+    "hints": [
+      "Ask: does h(t) equal 0 for all t < 0?",
+      "Real-time systems cannot store infinite future history.",
+      "Truncating and delaying a sinc turns an ideal filter into a realizable FIR approximation."
+    ],
+    "whyItWorks": {
+      "explanation": "Causal, finite-memory, stable approximations give engineers practical filters without violating physical time flow.",
+      "formula": "\\text{Realizable} \\implies h(t) = 0\\text{ for } t < 0"
+    },
+    "puzzle": {
+      "quiz": {
+        "timeLimitSec": 75,
+        "questions": [
+          {
+            "id": "real-1",
+            "prompt": "Why is an ideal low-pass filter NOT physically realizable in real time?",
+            "options": [
+              "Its sinc impulse response is non-zero for t < 0 (non-causal)",
+              "It has infinite gain",
+              "It is non-linear",
+              "It blocks DC"
+            ],
+            "correctIndex": 0,
+            "explanation": "A brick-wall frequency cutoff produces a two-sided sinc extending infinitely into negative time."
+          },
+          {
+            "id": "real-2",
+            "prompt": "Which condition is mandatory for real-time physical realizability?",
+            "options": [
+              "Causality (no future inputs)",
+              "Zero gain",
+              "Time-variance",
+              "Odd symmetry"
+            ],
+            "correctIndex": 0,
+            "explanation": "No physical real-time circuit can respond before an input arrives."
+          },
+          {
+            "id": "real-3",
+            "prompt": "How do engineers approximate an ideal filter in DSP hardware?",
+            "options": [
+              "Window (truncate) and delay h[n] so it becomes causal",
+              "Invert its phase",
+              "Remove all poles",
+              "Sample below Nyquist"
+            ],
+            "correctIndex": 0,
+            "explanation": "Delaying and truncating creates a causal, finite-length FIR filter."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w3-l5",
+    "worldId": "world-3",
+    "order": 7,
+    "title": "Boss: System Inspector",
+    "subtitle": "Audit 4 mixed systems with 3 hearts",
+    "puzzleType": "classify_system",
+    "isBoss": true,
+    "bossHp": 4,
+    "xpReward": 360,
+    "miniLesson": {
+      "summary": "Final audit for World 3. Test 4 mixed systems with probes and mark all five properties accurately to shatter the System Inspector's shield and unlock World 4.",
+      "formula": "\\text{Props} = \\{\\text{Linear, TI, Causal, Memoryless, BIBO}\\}",
+      "formulaNote": "You have 3 boss hearts for this inspection."
+    },
+    "hints": [
+      "Remember: test additivity & homogeneity separately, plus realizability (causal + stable).",
+      "Look for explicit t or x(2t) to catch time-variance.",
+      "Inject Unit Step to expose integrators, accumulators, and future peeks."
+    ],
+    "whyItWorks": {
+      "explanation": "Diagnosing all five properties systematically prepares you to know exactly when LTI convolution tools apply.",
+      "formula": "y[n] = (x * h)[n] \\iff \\text{Linear + Time-Invariant}"
+    },
+    "puzzle": {
+      "classifySystem": {
+        "maxHeartsOverride": 3,
+        "systems": [
+          {
+            "systemKey": "dc_offset",
+            "label": "Affine Amp",
+            "equationTex": "y(t) = 2x(t) + 1",
+            "description": "Gain 2 with constant +1 bias.",
+            "answerKey": {
+              "linear": false,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": true,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "+1 offset violates zero-in, zero-out.",
+              "timeInvariant": "Gain and bias never vary with t.",
+              "causal": "Depends only on present x(t).",
+              "memoryless": "Uses zero memory.",
+              "stable": "|2x + 1| ≤ 2M + 1."
+            }
+          },
+          {
+            "systemKey": "moving_sum",
+            "label": "FIR Filter",
+            "equationTex": "y[n] = x[n] + x[n - 1]",
+            "description": "Two-tap discrete moving sum.",
+            "isDiscrete": true,
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": true,
+              "causal": true,
+              "memoryless": false,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "Linear combination of inputs.",
+              "timeInvariant": "Constant weights (1, 1).",
+              "causal": "Uses present and past samples only.",
+              "memoryless": "Requires storing x[n - 1].",
+              "stable": "Bounded by 2M."
+            }
+          },
+          {
+            "systemKey": "time_mul",
+            "label": "Time Ramp",
+            "equationTex": "y(t) = t \\cdot x(t)",
+            "description": "Time-scaled gain block.",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": false,
+              "causal": true,
+              "memoryless": true,
+              "stable": false
+            },
+            "explanations": {
+              "linear": "Distributes over sums and scaling.",
+              "timeInvariant": "Gain changes with clock time t.",
+              "causal": "Uses only present x(t).",
+              "memoryless": "No stored samples.",
+              "stable": "Step input grows unbounded."
+            }
+          },
+          {
+            "systemKey": "advance",
+            "label": "Predictor",
+            "equationTex": "y(t) = x(t + 1)",
+            "description": "One-second time advance.",
+            "answerKey": {
+              "linear": true,
+              "timeInvariant": true,
+              "causal": false,
+              "memoryless": false,
+              "stable": true
+            },
+            "explanations": {
+              "linear": "Pure shift obeys superposition.",
+              "timeInvariant": "Shift +1 is constant.",
+              "causal": "Peeks 1s into the future.",
+              "memoryless": "Needs t + 1 rather than t.",
+              "stable": "Copies input values unchanged."
+            }
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "System Inspector boss"
+    }
+  }
+]

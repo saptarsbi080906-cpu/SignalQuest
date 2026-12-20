@@ -1,0 +1,567 @@
+[
+  {
+    "id": "w4-l1",
+    "worldId": "world-4",
+    "order": 1,
+    "title": "Impulse Response",
+    "subtitle": "Probe the black box to uncover h[n]",
+    "puzzleType": "impulse_detective",
+    "isBoss": false,
+    "xpReward": 190,
+    "miniLesson": {
+      "summary": "Feed a single unit impulse δ[n] into any LTI system and the output equals its exact impulse response h[n]. Try comparing step and impulse probes on this black box.",
+      "formula": "h[n] = T\\{\\delta[n]\\}",
+      "formulaNote": "Switch the probe to Impulse δ[n] to reveal h[n] directly."
+    },
+    "hints": [
+      "Click the Impulse δ[n] probe button above the input plot.",
+      "Read the resulting stem heights directly from the output plot y[n].",
+      "The hidden response is a 3-sample sequence starting with 1."
+    ],
+    "whyItWorks": {
+      "explanation": "Because δ[n] = 1 only at n = 0, convolving any h[n] with δ[n] returns h[n] completely unchanged.",
+      "formula": "(\\delta * h)[n] = h[n]"
+    },
+    "puzzle": {
+      "impulseDetective": {
+        "mode": "choice",
+        "hiddenH": [
+          1,
+          2,
+          1
+        ],
+        "options": [
+          {
+            "label": "Option A (symmetric tent)",
+            "values": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "label": "Option B (flat box)",
+            "values": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "label": "Option C (echo pair)",
+            "values": [
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "label": "Option D (decaying)",
+            "values": [
+              2,
+              1,
+              0
+            ]
+          }
+        ],
+        "tolerance": 0.05
+      }
+    },
+    "syllabus": {
+      "module": "II",
+      "topic": "Impulse response h[n]"
+    }
+  },
+  {
+    "id": "w4-l1b",
+    "worldId": "world-4",
+    "order": 2,
+    "title": "Step Response",
+    "subtitle": "Convert between impulse response h[n] and step response s[n]",
+    "puzzleType": "step_response",
+    "isBoss": false,
+    "xpReward": 200,
+    "syllabus": {
+      "module": "II",
+      "topic": "Step response s[n]"
+    },
+    "miniLesson": {
+      "summary": "The step response s[n] is simply the running sum of the impulse response h[n]. Conversely, taking the first difference of s[n] recovers h[n] identically.",
+      "formula": "s[n] = \\sum_{k=-\\infty}^{n} h[k], \\quad h[n] = s[n] - s[n-1]",
+      "formulaNote": "Click stem columns on the right plot to build each response."
+    },
+    "hints": [
+      "For h[n] → s[n], accumulate each sample left to right.",
+      "For s[n] → h[n], subtract the previous stem from the current stem (with s[-1] = 0).",
+      "Round 1 gives [1, 2, 1] → [1, 3, 4, 4]."
+    ],
+    "whyItWorks": {
+      "explanation": "Because unit step u[n] is the running sum of impulses and δ[n] = u[n] − u[n-1], linearity carries those exact operations straight to s[n] and h[n].",
+      "formula": "h[n] = s[n] - s[n-1]"
+    },
+    "puzzle": {
+      "stepResponse": {
+        "rounds": [
+          {
+            "mode": "h_to_s",
+            "given": [
+              1,
+              2,
+              1,
+              0
+            ],
+            "expected": [
+              1,
+              3,
+              4,
+              4
+            ],
+            "explanationTex": "s = [1, 1+2, 1+2+1, 4+0] = [1, 3, 4, 4]"
+          },
+          {
+            "mode": "s_to_h",
+            "given": [
+              1,
+              3,
+              2,
+              2
+            ],
+            "expected": [
+              1,
+              2,
+              -1,
+              0
+            ],
+            "explanationTex": "h = [1, 3-1, 2-3, 2-2] = [1, 2, -1, 0]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w4-l2",
+    "worldId": "world-4",
+    "order": 3,
+    "title": "Flip and Slide",
+    "subtitle": "Guided discrete convolution walkthrough",
+    "puzzleType": "convolution_builder",
+    "isBoss": false,
+    "xpReward": 200,
+    "miniLesson": {
+      "summary": "Discrete convolution flips h[k] to h[-k], slides it by n to form h[n-k], multiplies every overlapping sample with x[k], and sums the products into y[n].",
+      "formula": "y[n] = \\sum_{k=-\\infty}^{\\infty} x[k]\\,h[n-k]",
+      "formulaNote": "Press Play or Step Forward to watch y[n] grow."
+    },
+    "hints": [
+      "Press Play to watch the purple flipped sequence slide across cyan x[k].",
+      "Highlighted amber stems mark the active overlapping samples at index n.",
+      "Total output length equals len(x) + len(h) - 1 = 3 + 3 - 1 = 5."
+    ],
+    "whyItWorks": {
+      "explanation": "Every sample of x[k] launches a weighted, shifted copy of h[n]. Summing across k collects all echoes arriving at time n.",
+      "formula": "[1, 2, 1] * [1, 1, 1] = [1, 3, 4, 3, 1]"
+    },
+    "puzzle": {
+      "convolutionBuilder": {
+        "mode": "discrete_guided",
+        "x": [
+          1,
+          2,
+          1
+        ],
+        "h": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "II",
+      "topic": "Discrete convolution"
+    }
+  },
+  {
+    "id": "w4-l2b",
+    "worldId": "world-4",
+    "order": 4,
+    "title": "Causal and Stable LSI",
+    "subtitle": "Check h[n]=0 for n<0 and Σ|h[n]| < ∞ directly",
+    "puzzleType": "lsi_stability",
+    "isBoss": false,
+    "xpReward": 210,
+    "syllabus": {
+      "module": "II",
+      "topic": "Causal and stable LSI criteria"
+    },
+    "miniLesson": {
+      "summary": "An LSI system is causal strictly when h[n] = 0 for every n < 0. It is BIBO stable strictly when its impulse response is absolutely summable: Σ|h[n]| < ∞.",
+      "formula": "h[n] = 0\\ (n < 0), \\quad \\sum_{n=-\\infty}^{\\infty} |h[n]| < \\infty",
+      "formulaNote": "Amber highlights mark non-causal energy at negative n."
+    },
+    "hints": [
+      "Look left of n = 0: any non-zero stem means non-causal.",
+      "If h[n] stays constant or grows forever, Σ|h[n]| diverges (unstable).",
+      "A finite-duration sequence is always BIBO stable."
+    ],
+    "whyItWorks": {
+      "explanation": "The convolution sum stays finite for every bounded input if and only if the total absolute weight Σ|h[n]| is finite.",
+      "formula": "|y[n]| \\le M_x \\sum_k |h[k]|"
+    },
+    "puzzle": {
+      "lsiStability": {
+        "mode": "classify_h",
+        "rounds": [
+          {
+            "id": "lsi-1",
+            "label": "Decaying Causal FIR",
+            "formulaTex": "h[n] = [1,\\, 0.5,\\, 0.25]",
+            "nStart": 0,
+            "h": [
+              1,
+              0.5,
+              0.25
+            ],
+            "isCausal": true,
+            "isStable": true,
+            "explanation": "Zero for n < 0 (causal) and finite sum 1.75 (stable)."
+          },
+          {
+            "id": "lsi-2",
+            "label": "Two-Sided Echo",
+            "formulaTex": "h[-1] = 1,\\, h[0] = 2,\\, h[1] = 1",
+            "nStart": -1,
+            "h": [
+              1,
+              2,
+              1
+            ],
+            "isCausal": false,
+            "isStable": true,
+            "explanation": "Non-zero at n = -1 makes it non-causal, yet finite sum 4 keeps it BIBO stable."
+          },
+          {
+            "id": "lsi-3",
+            "label": "Growing Exponential",
+            "formulaTex": "h[n] = 1.2^n u[n]",
+            "nStart": 0,
+            "h": [
+              1,
+              1.2,
+              1.44,
+              1.73,
+              2.07,
+              2.49
+            ],
+            "isCausal": true,
+            "isStable": false,
+            "explanation": "Causal (starts at n = 0), but grows forever so Σ|h[n]| = ∞ (unstable)."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w4-l3",
+    "worldId": "world-4",
+    "order": 5,
+    "title": "Predict the Output",
+    "subtitle": "Compute y[2] before revealing the stem",
+    "puzzleType": "convolution_builder",
+    "isBoss": false,
+    "xpReward": 220,
+    "miniLesson": {
+      "summary": "Use the flip-slide-multiply alignment to calculate a single target output sample y[n] before it is revealed on the plot.",
+      "formula": "y[n] = \\sum_k x[k]\\,h[n-k]",
+      "formulaNote": "Check which k values overlap non-zero samples of both signals."
+    },
+    "hints": [
+      "At n = 2, h[2 - k] puts h[2] at k = 0, h[1] at k = 1, and h[0] at k = 2.",
+      "Multiply matching pairs: (x[0]·h[2]) + (x[1]·h[1]) + (x[2]·h[0]).",
+      "Here x = [2, 1, 3] and h = [1, 2, 1], so compute (2·1) + (1·2) + (3·1)."
+    ],
+    "whyItWorks": {
+      "explanation": "Summing only the overlapping pairs yields y[2] = 2 + 2 + 3 = 7 without even needing to compute the rest of the sequence.",
+      "formula": "y[2] = 2(1) + 1(2) + 3(1) = 7"
+    },
+    "puzzle": {
+      "convolutionBuilder": {
+        "mode": "discrete_predict",
+        "x": [
+          2,
+          1,
+          3
+        ],
+        "h": [
+          1,
+          2,
+          1
+        ],
+        "predictN": 2,
+        "tolerance": 0.05
+      }
+    },
+    "syllabus": {
+      "module": "II",
+      "topic": "Convolution prediction"
+    }
+  },
+  {
+    "id": "w4-l3b",
+    "worldId": "world-4",
+    "order": 6,
+    "title": "Aperiodic Convergent Inputs",
+    "subtitle": "Convolve a decaying summable input with a stable LSI system",
+    "puzzleType": "lsi_stability",
+    "isBoss": false,
+    "xpReward": 215,
+    "syllabus": {
+      "module": "II",
+      "topic": "Aperiodic convergent inputs"
+    },
+    "miniLesson": {
+      "summary": "When an absolutely summable decaying input x[n] = aⁿu[n] (|a| < 1) feeds a stable LSI system, the convolution output converges smoothly back toward zero with finite energy.",
+      "formula": "\\sum_{n=0}^{\\infty} |a^n| = \\frac{1}{1 - |a|} < \\infty",
+      "formulaNote": "Observe how the output decays once the input dies down."
+    },
+    "hints": [
+      "Note how both x[n] and h[n] decay exponentially toward zero.",
+      "The convolution output peaks slightly after n = 0 due to system memory.",
+      "Press Complete Exploration after reviewing both convergent responses."
+    ],
+    "whyItWorks": {
+      "explanation": "Stable LSI systems map finite-sum inputs strictly to finite-sum outputs, guaranteeing no runaway oscillations or blow-up.",
+      "formula": "\\|x * h\\|_1 \\le \\|x\\|_1 \\|h\\|_1"
+    },
+    "puzzle": {
+      "lsiStability": {
+        "mode": "convergent_input",
+        "rounds": [
+          {
+            "id": "ci-1",
+            "label": "0.6ⁿ Input → Moving Average",
+            "formulaTex": "x[n] = 0.6^n u[n], \\quad h[n] = [0.5,\\, 0.5]",
+            "nStart": 0,
+            "h": [
+              0.5,
+              0.5
+            ],
+            "convergentInput": [
+              1,
+              0.6,
+              0.36,
+              0.22,
+              0.13,
+              0.08
+            ],
+            "isCausal": true,
+            "isStable": true,
+            "explanation": "Both x[n] and y[n] converge cleanly to zero—total output energy stays bounded."
+          },
+          {
+            "id": "ci-2",
+            "label": "0.5ⁿ Input → Echo Filter",
+            "formulaTex": "x[n] = 0.5^n u[n], \\quad h[n] = [1,\\, 0,\\, 0.5]",
+            "nStart": 0,
+            "h": [
+              1,
+              0,
+              0.5
+            ],
+            "convergentInput": [
+              1,
+              0.5,
+              0.25,
+              0.12,
+              0.06,
+              0.03
+            ],
+            "isCausal": true,
+            "isStable": true,
+            "explanation": "A delayed echo adds a smaller bump at n = 2, then decays cleanly toward zero."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w4-l4",
+    "worldId": "world-4",
+    "order": 7,
+    "title": "Continuous Convolution",
+    "subtitle": "Slide pulse × pulse and find shape & peak",
+    "puzzleType": "convolution_builder",
+    "isBoss": false,
+    "xpReward": 230,
+    "miniLesson": {
+      "summary": "In continuous time, summation becomes an integral representing the shaded overlapping area between x(τ) and the sliding flipped pulse h(t-τ).",
+      "formula": "y(t) = \\int_{-\\infty}^{\\infty} x(\\tau)\\,h(t-\\tau)\\,d\\tau",
+      "formulaNote": "Watch the yellow shaded overlap area as you press Play."
+    },
+    "hints": [
+      "Two identical rectangular pulses always produce a symmetric triangle.",
+      "Peak overlap occurs when both width-2 pulses sit directly on top of each other.",
+      "Area = width × height₁ × height₂ = 2 × 1 × 1 = 2."
+    ],
+    "whyItWorks": {
+      "explanation": "As the sliding pulse enters linearly, overlap grows straight up; once centered it hits peak area 2; as it exits, area drops linearly back to zero.",
+      "formula": "\\operatorname{rect}(t/2) * \\operatorname{rect}(t/2) = 2\\operatorname{tri}(t/2)"
+    },
+    "puzzle": {
+      "convolutionBuilder": {
+        "mode": "continuous_pulse",
+        "xPulse": {
+          "start": 0,
+          "end": 2,
+          "amplitude": 1
+        },
+        "hPulse": {
+          "start": 0,
+          "end": 2,
+          "amplitude": 1
+        },
+        "expectedShape": "triangle",
+        "expectedPeak": 2,
+        "tolerance": 0.15
+      }
+    },
+    "syllabus": {
+      "module": "II",
+      "topic": "Continuous convolution"
+    }
+  },
+  {
+    "id": "w4-l4b",
+    "worldId": "world-4",
+    "order": 8,
+    "title": "Equations to Systems",
+    "subtitle": "Solve difference and RC differential equations into h[n] / h(t)",
+    "puzzleType": "equation_solver",
+    "isBoss": false,
+    "xpReward": 240,
+    "syllabus": {
+      "module": "II",
+      "topic": "Difference and differential equations"
+    },
+    "miniLesson": {
+      "summary": "Many physical and digital LTI systems are defined recursively by difference or differential equations. Solving for the impulse response reveals their natural decay rate immediately.",
+      "formula": "y[n] - a y[n-1] = x[n] \\implies h[n] = a^n u[n]",
+      "formulaNote": "Try simulating Impulse, Unit Step, and Decaying Exp inputs!"
+    },
+    "hints": [
+      "For y[n] − 0.5y[n-1] = x[n], move −0.5y[n-1] right: y[n] = 0.5y[n-1] + x[n].",
+      "Feed δ[n]: y[0]=1, y[1]=0.5, y[2]=0.25 → (0.5)ⁿu[n].",
+      "For RC circuit dy/dt + y = x, natural decay is e^(−t)u(t)."
+    ],
+    "whyItWorks": {
+      "explanation": "Feedback pole location (a = 0.5 inside |z| < 1, or s = −1 in left half-plane) governs exponential decay speed and stability.",
+      "formula": "\\frac{dy}{dt} + y = x \\implies h(t) = e^{-t} u(t)"
+    },
+    "puzzle": {
+      "equationSolver": {
+        "rounds": [
+          {
+            "id": "eq-ar1",
+            "label": "First-Order IIR Filter",
+            "equationTex": "y[n] - 0.5\\,y[n-1] = x[n]",
+            "isContinuous": false,
+            "systemKind": "ar1",
+            "param": 0.5,
+            "options": [
+              {
+                "label": "Decaying exponential",
+                "tex": "h[n] = (0.5)^n u[n]"
+              },
+              {
+                "label": "Alternating decay",
+                "tex": "h[n] = (-0.5)^n u[n]"
+              },
+              {
+                "label": "Growing sequence",
+                "tex": "h[n] = 2^n u[n]"
+              },
+              {
+                "label": "Unit step",
+                "tex": "h[n] = u[n]"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": "With feedback +0.5, each sample keeps half of the previous output, producing (0.5)ⁿu[n]."
+          },
+          {
+            "id": "eq-rc",
+            "label": "RC Low-Pass Circuit",
+            "equationTex": "\\frac{dy}{dt} + y(t) = x(t)",
+            "isContinuous": true,
+            "systemKind": "rc",
+            "param": 1,
+            "options": [
+              {
+                "label": "Exponential decay",
+                "tex": "h(t) = e^{-t} u(t)"
+              },
+              {
+                "label": "Unstable growth",
+                "tex": "h(t) = e^{+t} u(t)"
+              },
+              {
+                "label": "Pure cosine",
+                "tex": "h(t) = \\cos(t) u(t)"
+              },
+              {
+                "label": "Constant step",
+                "tex": "h(t) = u(t)"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": "With time constant τ = 1 s, the natural zero-input decay is e^(−t)u(t)."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w4-l5",
+    "worldId": "world-4",
+    "order": 9,
+    "title": "Boss: Cascade Challenge",
+    "subtitle": "Convolve h₁ * h₂ to find the series response",
+    "puzzleType": "convolution_builder",
+    "isBoss": true,
+    "bossHp": 1,
+    "xpReward": 400,
+    "miniLesson": {
+      "summary": "Two LTI systems connected in series behave like one combined system whose impulse response is the convolution of both individual responses. Sketch h_total[n] to unlock World 5.",
+      "formula": "h_{\\text{total}}[n] = (h_1 * h_2)[n]",
+      "formulaNote": "Use the slider on the left plot, then click stems on the right to enter h_total[n]."
+    },
+    "hints": [
+      "Remember step response & difference-equation checks: sum of h_total equals (Σh₁)(Σh₂).",
+      "Check the sum invariant: Σh_total = (Σh₁)(Σh₂) = 3 × 3 = 9.",
+      "Click each stem to set [1, 3, 3, 2]."
+    ],
+    "whyItWorks": {
+      "explanation": "Associativity of convolution collapses arbitrarily long chains of series LTI filters into a single equivalent impulse response.",
+      "formula": "[1, 2] * [1, 1, 1] = [1, 3, 3, 2]"
+    },
+    "puzzle": {
+      "convolutionBuilder": {
+        "mode": "cascade",
+        "h1": [
+          1,
+          2
+        ],
+        "h2": [
+          1,
+          1,
+          1
+        ],
+        "tolerance": 0.05
+      }
+    },
+    "syllabus": {
+      "module": "II",
+      "topic": "Series cascade LTI systems"
+    }
+  }
+]

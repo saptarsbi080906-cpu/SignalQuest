@@ -1,0 +1,306 @@
+[
+  {
+    "id": "w7-l1",
+    "worldId": "world-7",
+    "order": 1,
+    "title": "Sampling Theorem",
+    "subtitle": "Satisfy the Nyquist sampling rate fs ≥ 2·f_max",
+    "puzzleType": "aliasing_rescue",
+    "isBoss": false,
+    "xpReward": 240,
+    "syllabus": {
+      "module": "V",
+      "topic": "Sampling Theorem & Nyquist rate"
+    },
+    "miniLesson": {
+      "summary": "To recover a bandlimited signal cleanly from uniform samples, sample strictly at or above twice its highest frequency: fs ≥ 2·f_max.",
+      "formula": "f_s \\ge 2f_{\\max}",
+      "formulaNote": "Raise fs until the green reconstructed curve locks onto the original wave."
+    },
+    "hints": [
+      "Double f₀ = 5 Hz to find Nyquist = 10 Hz.",
+      "Below Nyquist, the sine aliases downward.",
+      "Cross 10 Hz and lock the answer."
+    ],
+    "whyItWorks": {
+      "explanation": "Two samples per cycle are the minimum information needed to pin down frequency without ambiguity.",
+      "formula": "f_N = 2 f_{\\max}"
+    },
+    "puzzle": {
+      "aliasingRescue": {
+        "rounds": [
+          {
+            "mode": "min_fs",
+            "f0": 5,
+            "initialFs": 6,
+            "maxFsSlider": 20,
+            "prompt": "Raise fs until this 5 Hz signal is safely above Nyquist.",
+            "explanationTex": "f_s \\ge 2(5) = 10\\,\\text{Hz}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "w7-l2",
+    "worldId": "world-7",
+    "order": 2,
+    "title": "Spectra of Sampled Signals",
+    "subtitle": "See periodic spectrum replicas spaced by fs",
+    "puzzleType": "sampled_spectrum",
+    "isBoss": false,
+    "xpReward": 255,
+    "syllabus": {
+      "module": "V",
+      "topic": "Spectra of sampled signals"
+    },
+    "miniLesson": {
+      "summary": "Impulse sampling in time replicates the baseband spectrum X(f) every ±fs Hz. When fs drops below 2·f_max, neighboring replicas collide and corrupt baseband frequencies.",
+      "formula": "X_s(f) = f_s \\sum_{k=-\\infty}^{\\infty} X(f - kf_s)",
+      "formulaNote": "Drag fs past 12 Hz to separate every replica cleanly."
+    },
+    "hints": [
+      "Signal bandwidth f_max = 6 Hz means minimum fs = 12 Hz.",
+      "Watch the dashed red replicas turn solid green once separated.",
+      "Try the anti-aliasing toggle too."
+    ],
+    "whyItWorks": {
+      "explanation": "Multiplying x(t) by an impulse train convolves X(f) with a frequency comb spaced by fs.",
+      "formula": "f_s - f_{\\max} \\ge f_{\\max} \\iff f_s \\ge 2f_{\\max}"
+    },
+    "puzzle": {
+      "sampledSpectrum": {
+        "fMaxHz": 6,
+        "initialFs": 9,
+        "antiAliasingDefault": false,
+        "requireSafeFs": true,
+        "prompt": "Raise fs until baseband X(f) and its ±fs replicas no longer overlap."
+      }
+    }
+  },
+  {
+    "id": "w7-l3",
+    "worldId": "world-7",
+    "order": 3,
+    "title": "Ideal Reconstruction",
+    "subtitle": "Recover exact waveforms with the sinc interpolator",
+    "puzzleType": "reconstruction_lab",
+    "isBoss": false,
+    "xpReward": 260,
+    "syllabus": {
+      "module": "V",
+      "topic": "Ideal sinc reconstruction"
+    },
+    "miniLesson": {
+      "summary": "An ideal brick-wall low-pass filter passes the baseband spectrum and wipes out every ±fs replica. In time, it interpolates samples using shifted sinc pulses.",
+      "formula": "x(t) = \\sum_{n} x(nT_s)\\,\\operatorname{sinc}\\!\\left(\\frac{t - nT_s}{T_s}\\right)",
+      "formulaNote": "Compare ideal sinc error against ZOH and FOH above."
+    },
+    "hints": [
+      "Set fs above Nyquist (6 Hz) and watch RMS Error approach 0.",
+      "Ideal sinc filter has a flat rectangular |H(f)|.",
+      "Verify the answer below."
+    ],
+    "whyItWorks": {
+      "explanation": "Sinc(t/Ts) equals 1 at t = 0 and 0 at every other sample instant, passing smoothly through every sample with zero imaging.",
+      "formula": "H_{\\text{ideal}}(f) = \\operatorname{rect}(f / f_s)"
+    },
+    "puzzle": {
+      "reconstructionLab": {
+        "defaultMethod": "ideal",
+        "signalFreqHz": 3,
+        "initialFs": 9,
+        "prompt": "Inspect ideal sinc interpolation and its rectangular frequency response."
+      }
+    }
+  },
+  {
+    "id": "w7-l4",
+    "worldId": "world-7",
+    "order": 4,
+    "title": "Zero-Order Hold",
+    "subtitle": "Staircase DAC output and |sinc(f·Ts)| aperture droop",
+    "puzzleType": "reconstruction_lab",
+    "isBoss": false,
+    "xpReward": 250,
+    "syllabus": {
+      "module": "V",
+      "topic": "Zero-order hold (ZOH)"
+    },
+    "miniLesson": {
+      "summary": "Real DACs commonly hold each sample constant for Ts seconds—a Zero-Order Hold. Its staircase shape leaves residual error and acts as a |sinc(f·Ts)| low-pass filter.",
+      "formula": "|H_{\\text{ZOH}}(f)| = T_s\\,|\\operatorname{sinc}(f T_s)|",
+      "formulaNote": "Notice the visible staircase steps and residual rose error trace."
+    },
+    "hints": [
+      "Higher fs shrinks the staircase steps.",
+      "Its magnitude response follows |sinc(f·Ts)|.",
+      "It is causal and super cheap to implement."
+    ],
+    "whyItWorks": {
+      "explanation": "Convolving impulses with a flat pulse of width Ts creates a staircase in time and multiplies by sinc in frequency.",
+      "formula": "h_{\\text{ZOH}}(t) = \\operatorname{rect}\\!\\left(\\frac{t-T_s/2}{T_s}\\right)"
+    },
+    "puzzle": {
+      "reconstructionLab": {
+        "defaultMethod": "zoh",
+        "signalFreqHz": 2.5,
+        "initialFs": 10,
+        "prompt": "Inspect the staircase ZOH output and verify its |H(f)| shape."
+      }
+    }
+  },
+  {
+    "id": "w7-l5",
+    "worldId": "world-7",
+    "order": 5,
+    "title": "First-Order Hold",
+    "subtitle": "Linear interpolation and sinc² spectral roll-off",
+    "puzzleType": "reconstruction_lab",
+    "isBoss": false,
+    "xpReward": 255,
+    "syllabus": {
+      "module": "V",
+      "topic": "First-order hold (FOH)"
+    },
+    "miniLesson": {
+      "summary": "Connecting consecutive samples with straight lines produces a First-Order Hold. Because its pulse shape is a triangle, its spectrum rolls off much faster as sinc²(f·Ts).",
+      "formula": "|H_{\\text{FOH}}(f)| = T_s\\,\\operatorname{sinc}^2(f T_s)",
+      "formulaNote": "Compare FOH RMS error against ZOH at the same sampling rate."
+    },
+    "hints": [
+      "Straight line segments remove sharp staircase jumps.",
+      "Triangle pulse in time ↔ sinc² in frequency.",
+      "High-frequency images attenuate quadratically."
+    ],
+    "whyItWorks": {
+      "explanation": "Convolving a ZOH pulse with itself yields a triangular FOH kernel, squaring its frequency response.",
+      "formula": "\\operatorname{tri} = \\operatorname{rect} * \\operatorname{rect} \\leftrightarrow \\operatorname{sinc}^2"
+    },
+    "puzzle": {
+      "reconstructionLab": {
+        "defaultMethod": "foh",
+        "signalFreqHz": 2.5,
+        "initialFs": 10,
+        "prompt": "Inspect FOH linear reconstruction and verify its |sinc²| advantage over ZOH."
+      }
+    }
+  },
+  {
+    "id": "w7-l6",
+    "worldId": "world-7",
+    "order": 6,
+    "title": "Aliasing and Its Effects",
+    "subtitle": "Eliminate spectral fold-over with an anti-aliasing pre-filter",
+    "puzzleType": "sampled_spectrum",
+    "isBoss": false,
+    "xpReward": 260,
+    "syllabus": {
+      "module": "V",
+      "topic": "Aliasing & anti-aliasing filters"
+    },
+    "miniLesson": {
+      "summary": "Once aliasing occurs during sampling, no digital filter can undo it! An analog anti-aliasing low-pass filter must strip frequencies above fs/2 BEFORE sampling begins.",
+      "formula": "f_{\\text{cutoff}} \\le f_s / 2",
+      "formulaNote": "Try flipping the Anti-Aliasing Filter ON even when fs = 10 Hz!"
+    },
+    "hints": [
+      "Toggle Anti-Aliasing Filter ON.",
+      "Notice it band-limits the input below fs/2 before replicas overlap.",
+      "Confirm the clean spectrum once green."
+    ],
+    "whyItWorks": {
+      "explanation": "Pre-filtering sacrifices out-of-band energy to guarantee the remaining baseband signal stays completely uncorrupted.",
+      "formula": "\\text{Anti-alias LPF} \\to \\text{ADC Sampler}"
+    },
+    "puzzle": {
+      "sampledSpectrum": {
+        "fMaxHz": 8,
+        "initialFs": 10,
+        "antiAliasingDefault": false,
+        "prompt": "Stop aliasing either by raising fs ≥ 16 Hz or engaging the Anti-Aliasing Filter."
+      }
+    }
+  },
+  {
+    "id": "w7-l7",
+    "worldId": "world-7",
+    "order": 7,
+    "title": "From Continuous to Discrete Systems",
+    "subtitle": "Map analog s-plane poles to z-plane via z = e^{sT}",
+    "puzzleType": "ct_to_dt_mapper",
+    "isBoss": false,
+    "xpReward": 270,
+    "syllabus": {
+      "module": "V",
+      "topic": "CT to DT systems (impulse invariance)"
+    },
+    "miniLesson": {
+      "summary": "Sampling an analog system's impulse response h(nT) produces a digital system whose poles map via z = e^{sT}. Left-half s-plane poles always map strictly inside the unit circle |z| < 1.",
+      "formula": "z = e^{sT} = e^{\\sigma T} e^{j\\omega T}",
+      "formulaNote": "Drag sampling period T to watch mapped z-poles rotate and shrink."
+    },
+    "hints": [
+      "Look at |z| = e^{σT}: when σ < 0, e^{σT} is always < 1.",
+      "Increasing T shrinks |z| closer to the origin.",
+      "Stability is strictly preserved."
+    ],
+    "whyItWorks": {
+      "explanation": "Real exponential decay in time maps straight to geometric decay rⁿ in discrete time.",
+      "formula": "e^{p t} \\xrightarrow{t=nT} (e^{pT})^n"
+    },
+    "puzzle": {
+      "ctToDtMapper": {
+        "initialT": 0.4,
+        "sPoles": [
+          {
+            "re": -1,
+            "im": 2,
+            "label": "p₁"
+          },
+          {
+            "re": -1,
+            "im": -2,
+            "label": "p₂"
+          }
+        ],
+        "prompt": "Adjust sampling period T and watch s-plane poles map into the z-plane unit circle."
+      }
+    }
+  },
+  {
+    "id": "w7-l8",
+    "worldId": "world-7",
+    "order": 8,
+    "title": "Final Boss: Signal Restorer",
+    "subtitle": "Sample, prevent aliasing, reconstruct, and verify CT→DT stability",
+    "puzzleType": "signal_restorer_boss",
+    "isBoss": true,
+    "bossHp": 4,
+    "xpReward": 600,
+    "syllabus": {
+      "module": "V",
+      "topic": "Final boss: Signal Restorer"
+    },
+    "miniLesson": {
+      "summary": "The final boss of SignalQuest! Clear all 4 restoration stages—sampling, anti-aliasing, reconstruction, and CT-to-DT stability—to complete the entire Signals & Systems curriculum.",
+      "formula": "x(t) \\xrightarrow{f_s \\ge 2f_{\\max}} x[n] \\xrightarrow{\\text{DAC}} \\hat{x}(t)",
+      "formulaNote": "Clearing this boss unlocks the Signal Restorer badge & Quest Complete!"
+    },
+    "hints": [
+      "Double f_max for Nyquist.",
+      "Anti-aliasing always comes BEFORE sampling.",
+      "FOH uses sinc²; LHP poles map inside |z|<1."
+    ],
+    "whyItWorks": {
+      "explanation": "You have united continuous signals, LTI systems, Fourier spectra, Laplace/Z planes, and digital sampling into one coherent toolkit.",
+      "formula": "\\text{Modules I–V Mastered!}"
+    },
+    "puzzle": {
+      "signalRestorerBoss": {
+        "maxHeartsOverride": 3,
+        "prompt": "Restore the signal pipeline across all 4 stages to defeat the final boss."
+      }
+    }
+  }
+]

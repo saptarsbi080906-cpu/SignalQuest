@@ -1,0 +1,79 @@
+[
+  {
+    "id": "first-lock",
+    "name": "First Lock",
+    "description": "Clear your very first SignalQuest level.",
+    "category": "progress",
+    "accentHex": "#22d3ee"
+  },
+  {
+    "id": "perfectionist",
+    "name": "Zero Hint Hero",
+    "description": "Earn 3 stars on any level without spending a hint.",
+    "category": "mastery",
+    "accentHex": "#34d399"
+  },
+  {
+    "id": "streak-3",
+    "name": "Steady Carrier",
+    "description": "Maintain a 3-day learning streak.",
+    "category": "streak",
+    "accentHex": "#fbbf24"
+  },
+  {
+    "id": "world-1-boss",
+    "name": "Wave Apprentice",
+    "description": "Defeat the Signal Basics boss level.",
+    "category": "boss",
+    "accentHex": "#22d3ee"
+  },
+  {
+    "id": "world-2-boss",
+    "name": "Time Bender",
+    "description": "Defeat the Signal Operations boss level.",
+    "category": "boss",
+    "accentHex": "#34d399"
+  },
+  {
+    "id": "world-3-boss",
+    "name": "LTI Inspector",
+    "description": "Defeat the Systems boss level.",
+    "category": "boss",
+    "accentHex": "#fbbf24"
+  },
+  {
+    "id": "convolution-master",
+    "name": "Convolution Master",
+    "description": "Defeat the Convolution & LTI boss level.",
+    "category": "boss",
+    "accentHex": "#a78bfa"
+  },
+  {
+    "id": "alias-slayer",
+    "name": "Alias Slayer",
+    "description": "Defeat the Frequency Domain boss level.",
+    "category": "boss",
+    "accentHex": "#38bdf8"
+  },
+  {
+    "id": "pole-zero-architect",
+    "name": "Pole-Zero Architect",
+    "description": "Clear the Transforms Boss World finale.",
+    "category": "boss",
+    "accentHex": "#fb7185"
+  },
+  {
+    "id": "signal-restorer",
+    "name": "Signal Restorer",
+    "description": "Defeat the World 7 Final Boss and complete all of SignalQuest.",
+    "category": "boss",
+    "accentHex": "#34d399"
+  },
+  {
+    "id": "star-collector",
+    "name": "Harmonic Collector",
+    "description": "Earn 15 total stars across the world map.",
+    "category": "mastery",
+    "accentHex": "#fbbf24"
+  }
+]

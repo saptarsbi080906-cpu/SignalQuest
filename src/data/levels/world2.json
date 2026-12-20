@@ -1,0 +1,302 @@
+[
+  {
+    "id": "w2-l1",
+    "worldId": "world-2",
+    "order": 1,
+    "title": "Time Shift",
+    "subtitle": "Slide the pulse into alignment with x(t + b)",
+    "puzzleType": "shift_scale",
+    "isBoss": false,
+    "xpReward": 150,
+    "miniLesson": {
+      "summary": "Replacing t with t - t₀ delays a signal to the right by t₀ seconds when t₀ > 0. Replacing t with t + t₀ advances it to the left without stretching or flipping its shape.",
+      "formula": "y(t) = x(t - t_0)",
+      "formulaNote": "Set the argument inside x(·) equal to zero to find where the original origin moves."
+    },
+    "hints": [
+      "Tip: shift first, then scale. Here only shift is active.",
+      "Notice the target sits 2 seconds to the right of the faint base pulse x(t).",
+      "Set b = -2.0 to form x(t - 2)."
+    ],
+    "whyItWorks": {
+      "explanation": "When b = -2, t - 2 = 0 happens at t = +2, so every point of x(t) appears 2 seconds later.",
+      "formula": "y(2) = x(2 - 2) = x(0)"
+    },
+    "puzzle": {
+      "shiftScale": {
+        "targets": [
+          {
+            "label": "Delay right by 2s",
+            "baseShape": "asymmetric_pulse",
+            "targetShift": -2,
+            "targetScale": 1,
+            "targetFlip": false,
+            "initialShift": 0,
+            "initialScale": 1,
+            "initialFlip": false,
+            "allowShift": true,
+            "allowScale": false,
+            "allowFlip": false,
+            "errorTolerancePct": 5,
+            "tMin": -4,
+            "tMax": 6
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Time shifting"
+    }
+  },
+  {
+    "id": "w2-l2",
+    "worldId": "world-2",
+    "order": 2,
+    "title": "Time Reversal",
+    "subtitle": "Mirror the asymmetric pulse using x(-t)",
+    "puzzleType": "shift_scale",
+    "isBoss": false,
+    "xpReward": 160,
+    "miniLesson": {
+      "summary": "Negating the independent variable flips a waveform horizontally across t = 0. What used to happen in positive time now occurs at the mirrored negative instant.",
+      "formula": "y(t) = x(-t)",
+      "formulaNote": "Features located exactly at t = 0 remain anchored."
+    },
+    "hints": [
+      "Tip: shift first, then scale — and reversal flips the horizontal axis.",
+      "Watch the steep rising edge of x(t): in the target it appears on the right instead of the left.",
+      "Toggle Time Reversal (flip) ON to form x(-t)."
+    ],
+    "whyItWorks": {
+      "explanation": "Replacing t with -t swaps past and future while keeping amplitude heights completely untouched.",
+      "formula": "y(-1) = x(1)"
+    },
+    "puzzle": {
+      "shiftScale": {
+        "targets": [
+          {
+            "label": "Reflect across t = 0",
+            "baseShape": "asymmetric_pulse",
+            "targetShift": 0,
+            "targetScale": 1,
+            "targetFlip": true,
+            "initialShift": 0,
+            "initialScale": 1,
+            "initialFlip": false,
+            "allowShift": false,
+            "allowScale": false,
+            "allowFlip": true,
+            "errorTolerancePct": 5,
+            "tMin": -5,
+            "tMax": 5
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Time reversal"
+    }
+  },
+  {
+    "id": "w2-l3",
+    "worldId": "world-2",
+    "order": 3,
+    "title": "Time Scaling",
+    "subtitle": "Compress the pulse cleanly with x(at)",
+    "puzzleType": "shift_scale",
+    "isBoss": false,
+    "xpReward": 170,
+    "miniLesson": {
+      "summary": "Multiplying t by a factor a > 1 speeds up the signal, compressing its width by 1/a. Choosing 0 < a < 1 slows it down and stretches it horizontally.",
+      "formula": "y(t) = x(at), \\quad W_{\\text{new}} = \\frac{W_0}{|a|}",
+      "formulaNote": "Time scaling changes duration but never peak amplitude."
+    },
+    "hints": [
+      "Tip: compare the base width to the dashed target width before moving the slider.",
+      "The target pulse is half as wide as x(t), so playback speed must double.",
+      "Set Time Scale a = 2.0 to form x(2t)."
+    ],
+    "whyItWorks": {
+      "explanation": "Because 2t hits every landmark in half the time, the pulse spanning [0, 3] compresses cleanly into [0, 1.5].",
+      "formula": "2t \\in [0, 3] \\iff t \\in [0, 1.5]"
+    },
+    "puzzle": {
+      "shiftScale": {
+        "targets": [
+          {
+            "label": "Compress by 2×",
+            "baseShape": "asymmetric_pulse",
+            "targetShift": 0,
+            "targetScale": 2,
+            "targetFlip": false,
+            "initialShift": 0,
+            "initialScale": 1,
+            "initialFlip": false,
+            "allowShift": false,
+            "allowScale": true,
+            "allowFlip": false,
+            "errorTolerancePct": 5,
+            "tMin": -3,
+            "tMax": 5
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Time scaling"
+    }
+  },
+  {
+    "id": "w2-l4",
+    "worldId": "world-2",
+    "order": 4,
+    "title": "Combo",
+    "subtitle": "Combine shift, scale, and flip — order matters",
+    "puzzleType": "shift_scale",
+    "isBoss": false,
+    "xpReward": 200,
+    "miniLesson": {
+      "summary": "To build x(at + b), always shift first by b, then scale by a (and flip if negative). Solving at + b = 0 shows exactly where the original origin t = 0 lands.",
+      "formula": "x(at + b) = x\\!\\left(a\\left(t + \\tfrac{b}{a}\\right)\\right)",
+      "formulaNote": "Shift first, then scale."
+    },
+    "hints": [
+      "Order-of-operations tip: shift first, then scale.",
+      "Check the direction of the steep slope: this target is flipped horizontally.",
+      "Target is x(-2t + 3): flip ON, scale a = 2.0, shift b = +3.0."
+    ],
+    "whyItWorks": {
+      "explanation": "Solving -2t + 3 = 0 pins the original origin at t = 1.5. Flipping reverses the ramp orientation and scaling by 2 halves the pulse width from 3s to 1.5s.",
+      "formula": "x(-2t + 3) = x\\!\\left(-2\\left(t - \\tfrac{3}{2}\\right)\\right)"
+    },
+    "puzzle": {
+      "shiftScale": {
+        "targets": [
+          {
+            "label": "Match x(-2t + 3)",
+            "baseShape": "asymmetric_pulse",
+            "targetShift": 3,
+            "targetScale": 2,
+            "targetFlip": true,
+            "initialShift": 0,
+            "initialScale": 1,
+            "initialFlip": false,
+            "allowShift": true,
+            "allowScale": true,
+            "allowFlip": true,
+            "errorTolerancePct": 5,
+            "tMin": -3,
+            "tMax": 5
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "Combined signal operations"
+    }
+  },
+  {
+    "id": "w2-l5",
+    "worldId": "world-2",
+    "order": 5,
+    "title": "Boss: Transformation Gauntlet",
+    "subtitle": "Clear 4 targets in a row before time runs out",
+    "puzzleType": "shift_scale",
+    "isBoss": true,
+    "bossHp": 4,
+    "xpReward": 360,
+    "miniLesson": {
+      "summary": "Four back-to-back transformation targets stand between you and World 3. Align each pulse within 5% overlap error before the gauntlet timer expires to shatter the boss shield.",
+      "formula": "y(t) = x(\\pm a t + b)",
+      "formulaNote": "Order-of-operations tip: shift first, then scale."
+    },
+    "hints": [
+      "Order-of-operations tip: shift first, then scale (and flip if mirrored).",
+      "Locate the steepest edge or flat top first to lock orientation before dialing shift.",
+      "Use width ratio (base width / target width) to snap directly to scale a."
+    ],
+    "whyItWorks": {
+      "explanation": "Speedily decomposing affine transforms into flip, width ratio, and anchor point lets you handle arbitrary time-warped signals effortlessly.",
+      "formula": "t_{\\text{new}} = \\frac{t_{\\text{old}} - b}{\\pm a}"
+    },
+    "puzzle": {
+      "shiftScale": {
+        "timeLimitSec": 180,
+        "targets": [
+          {
+            "label": "Target 1: x(t + 2)",
+            "baseShape": "triangle_pulse",
+            "targetShift": 2,
+            "targetScale": 1,
+            "targetFlip": false,
+            "initialShift": 0,
+            "initialScale": 1,
+            "initialFlip": false,
+            "allowShift": true,
+            "allowScale": true,
+            "allowFlip": true,
+            "errorTolerancePct": 5,
+            "tMin": -5,
+            "tMax": 5
+          },
+          {
+            "label": "Target 2: x(2t - 3)",
+            "baseShape": "triangle_pulse",
+            "targetShift": -3,
+            "targetScale": 2,
+            "targetFlip": false,
+            "initialShift": 0,
+            "initialScale": 1,
+            "initialFlip": false,
+            "allowShift": true,
+            "allowScale": true,
+            "allowFlip": true,
+            "errorTolerancePct": 5,
+            "tMin": -4,
+            "tMax": 5
+          },
+          {
+            "label": "Target 3: x(-t + 1)",
+            "baseShape": "ramp_step",
+            "targetShift": 1,
+            "targetScale": 1,
+            "targetFlip": true,
+            "initialShift": 0,
+            "initialScale": 1,
+            "initialFlip": false,
+            "allowShift": true,
+            "allowScale": true,
+            "allowFlip": true,
+            "errorTolerancePct": 5,
+            "tMin": -4,
+            "tMax": 5
+          },
+          {
+            "label": "Target 4: x(-1.5t + 2)",
+            "baseShape": "asymmetric_pulse",
+            "targetShift": 2,
+            "targetScale": 1.5,
+            "targetFlip": true,
+            "initialShift": 0,
+            "initialScale": 1,
+            "initialFlip": false,
+            "allowShift": true,
+            "allowScale": true,
+            "allowFlip": true,
+            "errorTolerancePct": 5,
+            "tMin": -4,
+            "tMax": 5
+          }
+        ]
+      }
+    },
+    "syllabus": {
+      "module": "I",
+      "topic": "World 2 mastery check"
+    }
+  }
+]
